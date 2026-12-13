@@ -2,7 +2,7 @@
 
 Sitio estático público de **VALKIRIA TECHNOLOGY / ValkiriaCloud**: marca paraguas que reúne
 sus plataformas. Productos: **Valkiria Control** (plataforma ISP, `isp.valkiriacloud.com`),
-**Valkiria Core** (motor de red) y **Valkiria TV** (en desarrollo, sin página propia).
+**Valkiria Core** (motor de red) y **Valkiria TV** (televisión con marca del ISP, `tv.valkiriacloud.com`, prueba disponible).
 Sin build ni dependencias: se sirve tal cual con Nginx. El runbook completo vive en
 [`docs/OPERATIONS.md`](docs/OPERATIONS.md); léelo antes de auditar o desplegar.
 
@@ -49,7 +49,7 @@ que no responde `"ok":true`, o un secreto real en Git.
 2. Auditoría + QA público (1440, 1280, 1024, 390; overflow, texto ≥ 13 px, consola, 404).
 3. Si hay cambios: `git diff --check`, `git add -- <archivos>`, commit, push.
 4. Servidor (lo corre el propietario): preflight → backup → `git pull --ff-only` →
-   `cp -a` de `index.html`, `assets`, `aplicaciones`, `isp`, `control`, `core`, `privacidad`,
+   `cp -a` de `index.html`, `assets`, `aplicaciones`, `isp`, `control`, `core`, `tv`, `privacidad`,
    `terminos`, `eliminacion-datos` →
    `nginx -t`. Si no hay cambios y todo coincide, no hace falta publicar.
 5. Validación pública con `curl` y entrega con el bloque de variables de la TASK.

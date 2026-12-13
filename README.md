@@ -1,7 +1,7 @@
 # ValkiriaCloud Web
 
 Sitio web público de Valkiria Technology y sus plataformas: Valkiria Control (plataforma ISP),
-Valkiria Core (motor de red) y Valkiria TV (en desarrollo).
+Valkiria Core (motor de red) y Valkiria TV (televisión con la marca del ISP).
 
 ## Dominios
 
@@ -35,6 +35,7 @@ aplicaciones/index.html   (hub: destino de «Ingresar»)
 isp/index.html            (redirige a /control/)
 control/index.html        (Valkiria Control)
 core/index.html           (Valkiria Core)
+tv/index.html             (Valkiria TV)
 privacidad/index.html
 terminos/index.html
 eliminacion-datos/index.html
@@ -52,7 +53,7 @@ Raíz productiva:
 
 /var/www/valkiria/
 
-Al desplegar se copian `index.html`, `assets/`, `aplicaciones/`, `isp/`, `control/`, `core/`, `privacidad/`, `terminos/` y
+Al desplegar se copian `index.html`, `assets/`, `aplicaciones/`, `isp/`, `control/`, `core/`, `tv/`, `privacidad/`, `terminos/` y
 `eliminacion-datos/`. No se copian `.git`, `docs`, `integrations`, `README.md` ni
 `CLAUDE.md` ni `tools/`. El procedimiento completo está en `docs/OPERATIONS.md`.
 

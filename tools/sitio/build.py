@@ -243,6 +243,9 @@ def producto(p):
     mov = [x for x in caps if x.get("movil")]
     primera = esc[0] if esc else None
     hero_vis = shot(primera, p["slug"]).replace('loading="lazy"', 'fetchpriority="high"') if primera else f'<div class="hero-logos">{"".join(f'<div class="hero-logo"><span>{e(m["titulo"])}</span></div>' for m in p["modulos"][:4])}</div>'
+    cta_txt = p.get("cta", "Pedir una demostración")
+    cta_msg = p.get("cta_msg", f"Hola, quiero una demostración de {p['nombre']}")
+    cta_sub = p.get("cta_sub", "Te mostramos la plataforma con datos de demostración.")
     acc_ing = f'<a class="btn btn--secondary" href="{e(p["acceso"])}" target="_blank" rel="noopener">Ingresar a {e(p["nombre"])}</a>' if p.get("acceso") else ""
     nota = f'<p class="hint" style="margin-top:10px">{e(p["acceso_nota"])}.</p>' if p.get("acceso_nota") else ""
     resto = "".join(shot(s, p["slug"]) for s in esc[1:])
@@ -260,7 +263,7 @@ def producto(p):
       {logo_img(p, "prod-hero-logo")}
       <h1>{e(p["titular"])}</h1>
       <p class="hero-sub">{e(p["descripcion"])}</p>
-      <div class="hero-acc"><a class="btn btn--primary" href="{wa(f"Hola, quiero una demostración de {p['nombre']}")}" target="_blank" rel="noopener">Pedir una demostración</a>{acc_ing}</div>
+      <div class="hero-acc"><a class="btn btn--primary" href="{wa(cta_msg)}" target="_blank" rel="noopener">{e(cta_txt)}</a>{acc_ing}</div>
       <p style="margin-top:18px">{estado_tag(p)}</p>{nota}
     </div>
     <div>{hero_vis}</div>
@@ -275,7 +278,7 @@ def producto(p):
 </section>
 {sec_shots}
 {sec_faq}
-<section class="section"><div class="wrap"><div class="cta"><div><h2>¿Quieres ver {e(p["nombre"])} funcionando?</h2><p>Te mostramos la plataforma con datos de demostración.</p></div><div class="cta-acc"><a class="btn btn--primary" href="{wa(f"Hola, quiero una demostración de {p['nombre']}")}" target="_blank" rel="noopener">Pedir una demostración</a><a class="btn btn--secondary" href="/#productos">Ver otros productos</a></div></div></div></section>
+<section class="section"><div class="wrap"><div class="cta"><div><h2>¿Quieres ver {e(p["nombre"])} funcionando?</h2><p>{e(cta_sub)}</p></div><div class="cta-acc"><a class="btn btn--primary" href="{wa(cta_msg)}" target="_blank" rel="noopener">{e(cta_txt)}</a><a class="btn btn--secondary" href="/#productos">Ver otros productos</a></div></div></div></section>
 </main>
 ''' + footer() + "</body>\n</html>\n"
 

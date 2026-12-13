@@ -92,7 +92,7 @@ git log -5 --oneline --decorate
   - Facebook `https://www.facebook.com/valkiriacloud`
 - **Estructura (dic-2026):** `/` (Home), `/control/` (Valkiria Control, plataforma ISP),
   `/core/` (Valkiria Core), `/aplicaciones/` (destino de «Ingresar»), `/isp/` (redirige a
-  `/control/`). Valkiria TV aparece solo como tarjeta «En desarrollo». Las páginas se generan con
+  `/control/`), `/tv/` (Valkiria TV; app y panel en `tv.valkiriacloud.com`). Las páginas se generan con
   `tools/sitio/build.py`.
 - **Legales:** `/privacidad/`, `/terminos/`, `/eliminacion-datos/` responden 200 y
   tienen branding, footer, canonical, title, description y robots.
@@ -132,7 +132,7 @@ errores, enlaces rotos, assets 404. Al terminar, restablecer el viewport
 ## 3. Verificación de producción (solo lectura)
 
 ```bash
-for u in "/" "/control/" "/core/" "/aplicaciones/" "/isp/" "/privacidad/" "/terminos/" "/eliminacion-datos/"; do
+for u in "/" "/control/" "/core/" "/tv/" "/aplicaciones/" "/isp/" "/privacidad/" "/terminos/" "/eliminacion-datos/"; do
   curl -sS -o /dev/null -w "$u = %{http_code}\n" "https://valkiriacloud.com$u"
 done
 curl -sS -o /dev/null -w 'WWW=%{http_code}\n' https://www.valkiriacloud.com/
@@ -188,7 +188,7 @@ git log --oneline HEAD..origin/main
 git log -3 --oneline --decorate
 echo "SERVER_HEAD_SHA=$(git rev-parse HEAD)"
 sudo nginx -t
-for f in index.html aplicaciones/index.html isp/index.html control/index.html core/index.html privacidad/index.html terminos/index.html eliminacion-datos/index.html assets; do
+for f in index.html aplicaciones/index.html isp/index.html control/index.html core/index.html tv/index.html privacidad/index.html terminos/index.html eliminacion-datos/index.html assets; do
   sudo diff -rq "$f" "/var/www/valkiria/$f" && echo "OK $f"
 done
 ```
@@ -215,6 +215,7 @@ sudo cp -a aplicaciones /var/www/valkiria/
 sudo cp -a isp /var/www/valkiria/
 sudo cp -a control /var/www/valkiria/
 sudo cp -a core /var/www/valkiria/
+sudo cp -a tv /var/www/valkiria/
 sudo cp -a privacidad /var/www/valkiria/
 sudo cp -a terminos /var/www/valkiria/
 sudo cp -a eliminacion-datos /var/www/valkiria/

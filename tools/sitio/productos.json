@@ -359,16 +359,104 @@
     {
       "slug": "tv",
       "nombre": "Valkiria TV",
-      "etiqueta": "Televisión · TV/CATV",
+      "etiqueta": "Televisión · app y TV box",
       "color": "#8A5705",
       "logo": "",
       "logo_oscuro": "",
-      "estado": "En desarrollo",
-      "estado_ok": false,
-      "acceso": "",
-      "resumen": "Gestión de televisión (TV/CATV) para proveedores, operada desde Valkiria Control y ejecutada por Valkiria Core.",
-      "destacados": [],
-      "pagina": false
+      "estado": "Prueba disponible",
+      "estado_ok": true,
+      "acceso": "https://tv.valkiriacloud.com/panel",
+      "resumen": "Televisión en vivo con la marca de tu empresa: app en el navegador, app para TV box Android y panel de administración.",
+      "destacados": [
+        "Canales en vivo, guía de programación y favoritos",
+        "En el celular, el computador o un TV box Android",
+        "Con el nombre, el logo y el color de tu empresa",
+        "Acceso por código de servicio con límite de pantallas"
+      ],
+      "pagina": true,
+      "titular": "Toda tu televisión, en un solo panel",
+      "descripcion": "Tus clientes ven los canales en vivo desde el navegador o en el televisor con un TV box Android, con el nombre, el logo y el color de tu empresa. Tú administras canales, clientes y aliados desde el panel.",
+      "modulos_titulo": "Televisión con tu marca",
+      "modulos": [
+        {
+          "titulo": "En el celular y el computador",
+          "items": [
+            "Desde el navegador, sin instalar nada",
+            "Android, iPhone y computador"
+          ]
+        },
+        {
+          "titulo": "En el televisor",
+          "items": [
+            "App para TV box Android que arranca sola al encender",
+            "Se maneja con el control remoto"
+          ]
+        },
+        {
+          "titulo": "Para tus clientes",
+          "items": [
+            "Canales en vivo",
+            "Guía de programación por horas",
+            "Favoritos y «Seguir viendo»"
+          ]
+        },
+        {
+          "titulo": "Acceso",
+          "items": [
+            "Código de servicio para cada cliente",
+            "Límite de pantallas por código",
+            "Activación con código en pantalla"
+          ]
+        },
+        {
+          "titulo": "Con tu marca",
+          "items": [
+            "Nombre, logo y color de tu empresa",
+            "Los canales que tu empresa tenga contratados"
+          ]
+        },
+        {
+          "titulo": "Panel de administración",
+          "items": [
+            "Canales, clientes y aliados en un solo lugar"
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "¿Cómo lo pruebo?",
+          "Pídenos un código de prueba por WhatsApp. Lo abres desde el navegador del celular o del computador, sin instalar nada, o en un TV box Android. El código es temporal y tiene un límite de pantallas."
+        ],
+        [
+          "¿Mis clientes ven la marca Valkiria TV?",
+          "No. En tu instalación la app lleva el nombre, el logo y el color de tu empresa, y los canales son las señales que tu empresa tenga contratadas. La prueba muestra la marca Valkiria TV y canales de demostración."
+        ],
+        [
+          "¿Puedo instalar la app en cualquier TV box?",
+          "La app está hecha para el equipo que entregas al cliente: al instalarla queda como pantalla de inicio y arranca sola al encender. Para probarla usa un TV box dedicado, no uno que uses para otras aplicaciones."
+        ]
+      ],
+      "capturas": [
+        {
+          "archivo": "01-panel-ingreso.webp",
+          "titulo": "Panel de administración",
+          "texto": "Ingreso del equipo de tu empresa para manejar canales, clientes y aliados.",
+          "alt": "Pantalla de ingreso al panel de administración de Valkiria TV",
+          "w": 1600,
+          "h": 1000
+        },
+        {
+          "archivo": "02-app-ingreso.webp",
+          "titulo": "App de Valkiria TV",
+          "texto": "Tus clientes entran con el código de su servicio.",
+          "alt": "Pantalla de ingreso de la app de Valkiria TV, que pide el código del servicio",
+          "w": 1600,
+          "h": 1000
+        }
+      ],
+      "cta": "Pedir código de prueba",
+      "cta_msg": "Hola, quiero un código de prueba de Valkiria TV",
+      "cta_sub": "Te enviamos un código de prueba por WhatsApp. Si quieres, la hacemos contigo por videollamada y te mostramos el panel."
     }
   ],
   "capturas_home": [
