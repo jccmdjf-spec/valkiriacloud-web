@@ -223,7 +223,6 @@ def home():
     </div>
     <div class="canales">
       <div class="canal"><span><small>WhatsApp</small><strong>{e(EMPRESA["whatsapp"])}</strong></span><span class="canal-acc"><a class="mini" href="{wa("Hola Valkiria Technology")}" target="_blank" rel="noopener">Abrir chat</a></span></div>
-      <div class="canal"><span><small>Teléfono</small><strong>{e(EMPRESA["telefono"])}</strong></span><span class="canal-acc"><button class="mini" type="button" data-copiar="{e(EMPRESA["telefono"].replace(" ", ""))}">Copiar</button></span></div>
       <div class="canal"><span><small>Correo</small><strong>{e(EMPRESA["correo"])}</strong></span><span class="canal-acc"><button class="mini" type="button" data-copiar="{e(EMPRESA["correo"])}">Copiar</button></span></div>
       <div class="canal"><span><small>Oficina</small><strong>{e(EMPRESA["direccion"])}</strong></span></div>
       <div class="canal"><span><small>Redes</small><strong>@valkiriacloud</strong></span><span class="canal-acc"><a class="mini" href="https://www.instagram.com/valkiriacloud/" target="_blank" rel="noopener">Instagram</a><a class="mini" href="https://www.facebook.com/valkiriacloud" target="_blank" rel="noopener">Facebook</a></span></div>
@@ -301,6 +300,13 @@ def aplicaciones():
 ''' + footer() + "</body>\n</html>\n"
 
 # ------------------------------------------------------------ LEGAL ----
+# Cambios pedidos por el propietario sobre el texto legal del 30-oct.
+# 13-dic-2026: solo se publica el número de la empresa (WhatsApp).
+AJUSTES_LEGALES = [
+    ("<dt>Teléfonos</dt><dd>+57 333 401 2896 (WhatsApp) · +57 302 757 8029</dd>",
+     "<dt>Teléfono</dt><dd>+57 333 401 2896 (WhatsApp)</dd>"),
+]
+
 def legal(slug):
     src = (JEFE / slug / "index.html").read_text(encoding="utf-8")
     titulo = re.search(r"<title>(.*?)</title>", src, re.S).group(1)
@@ -309,6 +315,9 @@ def legal(slug):
     cab = re.search(r'<div class="cab">(.*?)</div>\s*<div class="cuerpo">', src, re.S).group(1)
     cuerpo = re.search(r'<div class="cuerpo">(.*)</div>\s*</main>', src, re.S).group(1)
     cab = cab.replace('<p class="migas">', '<p class="eyebrow">')
+    for viejo, nuevo in AJUSTES_LEGALES:
+        assert cuerpo.count(viejo) <= 1, viejo
+        cuerpo = cuerpo.replace(viejo, nuevo)
     cuerpo = cuerpo.replace('<nav class="indice"', '<nav class="legal-toc"').replace("<article>", '<article class="legal-doc">', 1)
     scripts = "".join(re.findall(r'(<script src="/assets/js/privacy-request\.js[^"]*"[^>]*></script>)', src))
     scripts = re.sub(r"\?v=[^\"]+", f"?v={V}", scripts)
