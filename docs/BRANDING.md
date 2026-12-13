@@ -1,5 +1,23 @@
 # Branding visual del sitio público
 
+> **Actualización 12-dic-2026 — símbolo original.** El sitio ya no usa la
+> reproducción vectorial. Usa [`assets/img/valkiria-simbolo.png`](../assets/img/valkiria-simbolo.png):
+> el símbolo (tres galones, sin texto) **recortado del logo original** que el
+> propietario entregó en el chat (versión de galones lisos, 2000×667). Solo se
+> separó el símbolo y el fondo blanco se convirtió en transparencia; no se
+> redibujó ni se recoloreó. Por decisión del propietario **no se usa el texto del
+> logo** («VALKIRIA / TECNOLOGY»): la cabecera combina el símbolo con «VALKIRIA
+> TECHNOLOGY» en texto del sitio.
+>
+> - Favicons derivados del mismo recorte: `favicon-32.png`, `icon-192.png`,
+>   `apple-touch-icon.png`.
+> - Modo oscuro: el símbolo se muestra sobre una placa blanca para no alterar
+>   sus colores originales (el navy no contrasta con el fondo oscuro).
+> - Pendiente: archivo vectorial original (SVG/AI/PDF) para mayor nitidez y
+>   logos propios de Valkiria Control, Core y TV (los entregará el propietario).
+> - `valkiria-isotipo.svg` y `favicon.svg` quedan solo como referencia histórica;
+>   ninguna página los usa.
+
 **TASK:** TASK-20260824-002
 **Fecha:** 24 de agosto de 2026
 **Alcance:** logo, favicon y paleta de la Home pública.
