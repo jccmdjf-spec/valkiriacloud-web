@@ -185,10 +185,18 @@
           "h": 1000
         },
         {
-          "archivo": "04-centro-contacto-whatsapp.webp",
-          "titulo": "Centro de contacto WhatsApp",
-          "texto": "Conversaciones con clientes, asignadas a tu equipo.",
-          "alt": "Centro de contacto de WhatsApp con una conversación de demostración",
+          "archivo": "20-crm-bandeja-chat.webp",
+          "titulo": "CRM WhatsApp",
+          "texto": "Bandeja por áreas (Soporte, Cartera, Ventas) y la conversación abierta al lado.",
+          "alt": "CRM de WhatsApp con la bandeja de conversaciones y un chat de demostración abierto",
+          "w": 1600,
+          "h": 1000
+        },
+        {
+          "archivo": "20-crm-sugerencia-ia.webp",
+          "titulo": "Asistencia con IA",
+          "texto": "La IA ubica la conversación en su área y propone una respuesta que el asesor revisa antes de enviar.",
+          "alt": "CRM de WhatsApp con una sugerencia de respuesta de la IA para un cliente de demostración",
           "w": 1600,
           "h": 1000
         },
@@ -207,6 +215,15 @@
           "alt": "Inventario de equipos serializados",
           "w": 1600,
           "h": 1000
+        },
+        {
+          "archivo": "20-crm-celular-chat.webp",
+          "titulo": "CRM en el celular",
+          "texto": "Atender conversaciones de WhatsApp desde el teléfono.",
+          "alt": "CRM de WhatsApp en el celular con un chat de demostración",
+          "w": 780,
+          "h": 1200,
+          "movil": true
         },
         {
           "archivo": "06-portal-tecnico.webp",
@@ -366,10 +383,10 @@
       "producto": "control"
     },
     {
-      "archivo": "04-centro-contacto-whatsapp.webp",
-      "titulo": "Valkiria Control · WhatsApp",
-      "texto": "Atención a clientes desde la misma plataforma.",
-      "alt": "Centro de contacto de WhatsApp",
+      "archivo": "20-crm-bandeja-chat.webp",
+      "titulo": "Valkiria Control · CRM WhatsApp",
+      "texto": "Atención a clientes por áreas, desde la misma plataforma.",
+      "alt": "CRM de WhatsApp con la bandeja de conversaciones",
       "w": 1600,
       "h": 1000,
       "producto": "control"

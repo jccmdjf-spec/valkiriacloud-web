@@ -7,7 +7,7 @@ from pathlib import Path
 REPO = Path(sys.argv[1])
 JEFE = Path(sys.argv[2])
 DATA = json.loads((Path(__file__).parent / "productos.json").read_text(encoding="utf-8"))
-V = "20261212-001"
+V = "20261213-001"
 WA = "573334012896"
 
 def wa(texto):
