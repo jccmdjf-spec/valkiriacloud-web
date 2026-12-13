@@ -1,0 +1,432 @@
+{
+  "empresa": {
+    "isotipo": "valkiria-simbolo.png",
+    "razon_social": "Valkiria Technology S.A.S.",
+    "nit": "902.104.854-2",
+    "ciudad": "Cali, Colombia",
+    "ciudad_corta": "Cali, Colombia",
+    "whatsapp": "+57 333 401 2896",
+    "telefono": "+57 302 757 8029",
+    "correo": "info@valkiriacloud.com",
+    "direccion": "Carrera 97 # 58-31, Cali",
+    "descripcion": "Valkiria Technology S.A.S. crea y opera plataformas para proveedores de internet —Valkiria Control y Valkiria Core— y desarrolla software a la medida. Cali, Colombia.",
+    "lema_pie": "Plataformas propias y software a la medida para operar tu empresa todos los días.",
+    "parrafo": "Valkiria Technology S.A.S. es una sociedad dedicada al desarrollo de sistemas informáticos, con sede en Cali. Firmamos contrato en cada proyecto y emitimos factura con todos los requisitos legales.",
+    "datos": [
+      [
+        "Razón social",
+        "Valkiria Technology S.A.S."
+      ],
+      [
+        "Sigla",
+        "VKTECH S.A.S."
+      ],
+      [
+        "NIT",
+        "902.104.854-2"
+      ],
+      [
+        "Ciudad",
+        "Cali, Colombia"
+      ],
+      [
+        "Dirección",
+        "Carrera 97 # 58-31, Cali"
+      ]
+    ]
+  },
+  "hero": {
+    "titulo": "Plataformas para operar tu empresa, todos los días",
+    "sub": "Creamos y operamos plataformas propias para proveedores de internet: la gestión comercial y la red, conectadas entre sí. Y si tu proceso es único, lo construimos a la medida."
+  },
+  "productos_titulo": "Una familia de plataformas que trabajan juntas",
+  "productos_sub": "Cada producto resuelve un área de la operación y se conecta con los demás.",
+  "productos": [
+    {
+      "slug": "control",
+      "nombre": "Valkiria Control",
+      "etiqueta": "Plataforma para proveedores de internet",
+      "color": "#2E5876",
+      "logo": "",
+      "logo_oscuro": "",
+      "estado": "En producción",
+      "estado_ok": true,
+      "acceso": "https://isp.valkiriacloud.com/",
+      "resumen": "Toda la operación del proveedor de internet en una sola plataforma: clientes, cobro, técnicos, inventario y red, para una o varias empresas.",
+      "destacados": [
+        "Clientes, contratos, facturación y cartera",
+        "Facturación electrónica DIAN y pagos en línea",
+        "Centro de contacto con WhatsApp",
+        "Técnicos, inventario y red"
+      ],
+      "titular": "Toda la operación de tu ISP en una sola plataforma",
+      "descripcion": "Clientes, cobro, técnicos, inventario y red en un solo sistema, para una o varias empresas y zonas. Se conecta con Valkiria Core para operar la red de cada empresa.",
+      "modulos_titulo": "Todo lo que tu equipo usa cada día",
+      "modulos": [
+        {
+          "titulo": "Comercial · CRM",
+          "items": [
+            "Ficha completa del cliente con historial de servicios, pagos y soporte",
+            "Altas de servicio por plan y zona",
+            "Contratos digitales con firma en línea y PDF",
+            "Suspensiones, reactivaciones y bajas con motivo",
+            "Centro de contacto con WhatsApp y asistencia con IA"
+          ]
+        },
+        {
+          "titulo": "Facturación y cartera",
+          "items": [
+            "Facturación por período y detalle descargable",
+            "Facturación electrónica DIAN",
+            "Cartera y acuerdos de pago con cuotas",
+            "Comprobantes de pago con revisión",
+            "Corte por mora y reconexión automática al pagar"
+          ]
+        },
+        {
+          "titulo": "Pagos en línea",
+          "items": [
+            "Pasarelas de pago por empresa y por zona",
+            "Enlace de pago directo por correo y WhatsApp",
+            "Portal del cliente para consultar y pagar"
+          ]
+        },
+        {
+          "titulo": "Gastos y cierres",
+          "items": [
+            "Registro de gastos por empresa",
+            "Cierres mensuales y reportes de ingresos",
+            "Panel principal con el resumen del negocio"
+          ]
+        },
+        {
+          "titulo": "Operación",
+          "items": [
+            "Tickets de soporte con seguimiento",
+            "Instalaciones con calendario",
+            "Mantenimientos y visitas técnicas",
+            "Portal del técnico en el celular"
+          ]
+        },
+        {
+          "titulo": "Logística",
+          "items": [
+            "Bodegas, inventario y movimientos",
+            "Equipos por serial con custodia",
+            "Equipos instalados por cliente"
+          ]
+        },
+        {
+          "titulo": "Red",
+          "items": [
+            "Equipos MikroTik con estado y salud en vivo",
+            "Servicios de red, IP y capacidad",
+            "Integridad y centro de red",
+            "Automatizaciones de red",
+            "Integración con SmartOLT"
+          ]
+        },
+        {
+          "titulo": "Administración",
+          "items": [
+            "Varias empresas y zonas en una sola cuenta",
+            "Roles y permisos por usuario",
+            "Registro de acciones sensibles",
+            "Auditoría operativa"
+          ]
+        }
+      ],
+      "integraciones": [
+        "MikroTik RouterOS",
+        "PPPoE",
+        "SmartOLT",
+        "OLT",
+        "RADIUS",
+        "Valkiria Core",
+        "WhatsApp",
+        "Facturación electrónica DIAN",
+        "Correo SMTP",
+        "ComboPay",
+        "OnePay",
+        "MercadoPago",
+        "PayU"
+      ],
+      "capturas": [
+        {
+          "archivo": "01-panel.webp",
+          "titulo": "Panel principal",
+          "texto": "Clientes activos, recaudo, eficiencia de cobro y cartera vencida del mes.",
+          "alt": "Panel principal de Valkiria Control con indicadores del negocio",
+          "w": 1600,
+          "h": 1000
+        },
+        {
+          "archivo": "02-ficha-cliente.webp",
+          "titulo": "Ficha del cliente",
+          "texto": "Contacto, zona, estado, deuda y servicios en una sola vista.",
+          "alt": "Ficha de un cliente de demostración",
+          "w": 1600,
+          "h": 1000
+        },
+        {
+          "archivo": "02b-ficha-cliente-pagos.webp",
+          "titulo": "Facturación del cliente",
+          "texto": "Facturas por período, pagos aplicados y saldo.",
+          "alt": "Facturación y pagos de un cliente de demostración",
+          "w": 1600,
+          "h": 1000
+        },
+        {
+          "archivo": "03-facturacion-cartera.webp",
+          "titulo": "Facturación y cartera",
+          "texto": "Todas las facturas con su estado, filtros por mes, zona y saldo.",
+          "alt": "Listado de facturación y cartera",
+          "w": 1600,
+          "h": 1000
+        },
+        {
+          "archivo": "04-centro-contacto-whatsapp.webp",
+          "titulo": "Centro de contacto WhatsApp",
+          "texto": "Conversaciones con clientes, asignadas a tu equipo.",
+          "alt": "Centro de contacto de WhatsApp con una conversación de demostración",
+          "w": 1600,
+          "h": 1000
+        },
+        {
+          "archivo": "05-calendario-instalaciones.webp",
+          "titulo": "Calendario de instalaciones",
+          "texto": "Agenda por día, semana o mes, con técnico y zona.",
+          "alt": "Calendario de instalaciones",
+          "w": 1600,
+          "h": 1000
+        },
+        {
+          "archivo": "07-inventario-seriales.webp",
+          "titulo": "Inventario por serial",
+          "texto": "Equipos con serial, estado, bodega y custodio.",
+          "alt": "Inventario de equipos serializados",
+          "w": 1600,
+          "h": 1000
+        },
+        {
+          "archivo": "06-portal-tecnico.webp",
+          "titulo": "Portal del técnico",
+          "texto": "Asignaciones del día y mantenimientos en curso, en el celular.",
+          "alt": "Portal del técnico en el celular",
+          "w": 780,
+          "h": 1200,
+          "movil": true
+        },
+        {
+          "archivo": "09b-portal-cliente-facturas.webp",
+          "titulo": "Portal del cliente",
+          "texto": "Factura pendiente y descarga de recibos.",
+          "alt": "Portal del cliente en el celular con facturas y recibos",
+          "w": 780,
+          "h": 1200,
+          "movil": true
+        }
+      ],
+      "faq": [
+        [
+          "¿Para quién es Valkiria Control?",
+          "Para proveedores de internet que quieren manejar clientes, cobro, técnicos, inventario y red desde un solo sistema, con una o varias empresas y zonas."
+        ],
+        [
+          "¿Con qué equipos de red se integra?",
+          "Con routers MikroTik RouterOS, OLT, servidores RADIUS y con Valkiria Core, nuestro servidor para el ISP."
+        ],
+        [
+          "¿Cómo funciona el cobro?",
+          "La plataforma factura por período, registra pagos y comprobantes, permite acuerdos con cuotas y corta por mora según reglas configurables. Con las pasarelas de pago en línea, el cliente paga desde un enlace y su servicio se reactiva solo."
+        ],
+        [
+          "¿Mis técnicos y clientes tienen acceso?",
+          "Sí. El técnico tiene su propio portal pensado para el celular, con sus instalaciones y mantenimientos, y el cliente tiene un portal para ver y pagar sus facturas."
+        ],
+        [
+          "¿Quién controla los permisos?",
+          "Cada empresa define sus roles y permisos, y puede limitar a cada usuario a ciertas zonas. Las acciones sensibles quedan registradas."
+        ],
+        [
+          "¿Puedo traer mis datos actuales?",
+          "Sí. Te acompañamos en la migración de clientes, planes y saldos desde tu sistema actual."
+        ]
+      ],
+      "pagina": true
+    },
+    {
+      "slug": "core",
+      "nombre": "Valkiria Core",
+      "etiqueta": "Red · servidor del ISP",
+      "color": "#3D4F6B",
+      "logo": "",
+      "logo_oscuro": "",
+      "estado": "En producción",
+      "estado_ok": true,
+      "acceso": "",
+      "resumen": "El motor de red del servidor de cada ISP: conectividad, autenticación, velocidad, direccionamiento y ruteo, administrado desde Valkiria Control.",
+      "destacados": [
+        "Bifrost: balanceo de proveedores con salida automática del que falla",
+        "PPPoE, DHCP e IP fija; IPv4 e IPv6",
+        "Control de velocidad y consumo por cliente",
+        "Firewall, DNS propio y VPN de gestión"
+      ],
+      "titular": "El servidor que entrega internet a tus clientes",
+      "descripcion": "Balanceo de proveedores, acceso de clientes, control de velocidad y seguridad. Desde Valkiria Control ves cada nodo en vivo: estado, latido, ping y tráfico.",
+      "modulos_titulo": "Red del ISP bajo control",
+      "modulos": [
+        {
+          "titulo": "Proveedores",
+          "items": [
+            "Bifrost: balanceo de proveedores con salida automática del que falla"
+          ]
+        },
+        {
+          "titulo": "Acceso de clientes",
+          "items": [
+            "PPPoE, DHCP e IP fija",
+            "IPv4 e IPv6"
+          ]
+        },
+        {
+          "titulo": "Consumo",
+          "items": [
+            "Control de velocidad y consumo por cliente"
+          ]
+        },
+        {
+          "titulo": "Seguridad",
+          "items": [
+            "Firewall",
+            "DNS propio",
+            "VPN de gestión"
+          ]
+        },
+        {
+          "titulo": "Diagnóstico",
+          "items": [
+            "Alertas y diagnóstico",
+            "Terminal Heimdall"
+          ]
+        },
+        {
+          "titulo": "Desde Valkiria Control",
+          "items": [
+            "Estado y latido de cada nodo",
+            "Ping y tráfico en vivo hacia la red de la empresa"
+          ]
+        }
+      ],
+      "capturas": [
+        {
+          "archivo": "08-nodos-valkiria-core.webp",
+          "titulo": "Nodos Valkiria Core",
+          "texto": "Estado, proveedores y consumo en vivo de cada servidor, desde Valkiria Control.",
+          "alt": "Lista de nodos Valkiria Core",
+          "w": 1600,
+          "h": 1000
+        },
+        {
+          "archivo": "08b-core-mi-servicio.webp",
+          "titulo": "Mi servicio",
+          "texto": "Disponibilidad, consumo, hora pico y salud de cada servidor.",
+          "alt": "Resumen del servicio de Valkiria Core",
+          "w": 1600,
+          "h": 1000
+        }
+      ],
+      "faq": [],
+      "pagina": true,
+      "acceso_nota": "Se administra desde Valkiria Control"
+    },
+    {
+      "slug": "tv",
+      "nombre": "Valkiria TV",
+      "etiqueta": "Televisión · TV/CATV",
+      "color": "#8A5705",
+      "logo": "",
+      "logo_oscuro": "",
+      "estado": "En desarrollo",
+      "estado_ok": false,
+      "acceso": "",
+      "resumen": "Gestión de televisión (TV/CATV) para proveedores, operada desde Valkiria Control y ejecutada por Valkiria Core.",
+      "destacados": [],
+      "pagina": false
+    }
+  ],
+  "capturas_home": [
+    {
+      "archivo": "01-panel.webp",
+      "titulo": "Valkiria Control · Panel principal",
+      "texto": "Los indicadores del negocio al entrar.",
+      "alt": "Panel principal de Valkiria Control",
+      "w": 1600,
+      "h": 1000,
+      "producto": "control"
+    },
+    {
+      "archivo": "04-centro-contacto-whatsapp.webp",
+      "titulo": "Valkiria Control · WhatsApp",
+      "texto": "Atención a clientes desde la misma plataforma.",
+      "alt": "Centro de contacto de WhatsApp",
+      "w": 1600,
+      "h": 1000,
+      "producto": "control"
+    },
+    {
+      "archivo": "02b-ficha-cliente-pagos.webp",
+      "titulo": "Valkiria Control · Cliente",
+      "texto": "Facturas, pagos y saldo de cada cliente.",
+      "alt": "Facturación de un cliente",
+      "w": 1600,
+      "h": 1000,
+      "producto": "control"
+    },
+    {
+      "archivo": "08-nodos-valkiria-core.webp",
+      "titulo": "Valkiria Core · Nodos",
+      "texto": "Cada servidor de la red, en vivo.",
+      "alt": "Nodos Valkiria Core",
+      "w": 1600,
+      "h": 1000,
+      "producto": "core"
+    }
+  ],
+  "a_la_medida": [
+    [
+      "Software a la medida",
+      "Aplicaciones web construidas sobre tu proceso real, no sobre una plantilla genérica."
+    ],
+    [
+      "Plataformas multiempresa",
+      "Sistemas con empresas, zonas, roles y permisos, y portales para tus clientes y tu personal de campo."
+    ],
+    [
+      "Integraciones",
+      "Conectamos tu sistema con los servicios que ya usas para que nada se digite dos veces."
+    ],
+    [
+      "Infraestructura y operación",
+      "Alojamos, monitoreamos y actualizamos tus aplicaciones en servidores propios, con respaldo y soporte."
+    ]
+  ],
+  "practicas": [
+    [
+      "Todo versionado",
+      "Cada cambio queda registrado en control de versiones, con historia y responsable."
+    ],
+    [
+      "Pruebas antes de publicar",
+      "Ningún cambio llega a producción si rompe una prueba automática."
+    ],
+    [
+      "Despliegues reversibles",
+      "Respaldo antes de cada actualización y forma de volver atrás si algo falla."
+    ],
+    [
+      "Seguridad desde el diseño",
+      "Datos cifrados, permisos por rol y auditoría de las acciones sensibles."
+    ]
+  ]
+}

@@ -364,3 +364,7 @@ h2 { font-size: var(--fs-h2); }
 .hero-logos--lista .hero-logo > span:not(.tag):not(.hero-logo-img) { grid-area: etiqueta; }
 .hero-logos--lista .hero-logo .tag { grid-area: tag; }
 .footer small { font-size: inherit; }
+
+/* Capturas de celular: tamaño de teléfono, no a todo el ancho */
+.shots--movil { grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 300px)); justify-content: start; }
+.shot--movil img { border-radius: 14px; }
