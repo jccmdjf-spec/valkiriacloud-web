@@ -1,310 +1,542 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ValkiriaCloud — Aplicaciones prácticas para operar tu negocio</title>
-<meta name="description" content="ValkiriaCloud reúne las aplicaciones de Valkiria Technology para operar distintas áreas de un negocio. Hoy: la plataforma ISP para proveedores de internet.">
-<meta name="robots" content="index, follow">
-<meta name="theme-color" content="#FFFFFF">
+<meta charset="utf-8">
+<title>Valkiria Technology · Forjamos el software de tu operación</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F1B31">
 <link rel="canonical" href="https://valkiriacloud.com/">
-
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="ValkiriaCloud">
-<meta property="og:locale" content="es_CO">
+<meta property="og:title" content="Valkiria Technology">
+<meta property="og:description" content="Forjamos el software de tu operación. Desarrollo de software a la medida en Cali, Colombia.">
 <meta property="og:url" content="https://valkiriacloud.com/">
-<meta property="og:title" content="ValkiriaCloud — Aplicaciones prácticas para operar tu negocio">
-<meta property="og:description" content="Las aplicaciones de Valkiria Technology para operar distintas áreas de un negocio. Hoy disponible: la plataforma ISP.">
-
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="ValkiriaCloud — Aplicaciones prácticas para operar tu negocio">
-<meta name="twitter:description" content="Las aplicaciones de Valkiria Technology para operar distintas áreas de un negocio.">
-
-<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=20261029-001">
-<link rel="shortcut icon" href="/assets/img/favicon.svg?v=20261029-001">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261029-001">
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Valkiria Technology S.A.S.",
-  "alternateName": "ValkiriaCloud",
-  "url": "https://valkiriacloud.com/",
-  "email": "info@valkiriacloud.com",
-  "description": "Valkiria Technology desarrolla aplicaciones web para operar distintas áreas de un negocio. ValkiriaCloud reúne esas aplicaciones.",
-  "address": { "@type": "PostalAddress", "addressLocality": "Cali", "addressRegion": "Valle del Cauca", "addressCountry": "CO" },
-  "sameAs": [
-    "https://www.instagram.com/valkiriacloud/",
-    "https://www.facebook.com/valkiriacloud"
-  ]
+<meta name="description" content="Valkiria Technology S.A.S. diseña, desarrolla y opera software a la medida para empresas. Creadores de ValkiriaCloud.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Sitio por vistas con menu fijo (una seccion a la vez), azul marino de la marca con acentos dorados */
+:root{
+  color-scheme:dark;
+  --noche:#0F1B31; --noche-2:#15233E; --noche-3:#1B2C4C; --panel:#0B1528;
+  --linea:rgba(206,220,245,.10); --linea-2:rgba(206,220,245,.20);
+  --texto:#ECF1F8; --texto-2:#A3B0C6; --texto-3:#74839E;
+  --oro:#E5A93D; --oro-2:#F3C66E; --azul:#9DB8E6; --ok:#7FD8A6;
+  --f-titulo:"Onest",system-ui,sans-serif; --f-cuerpo:"Onest",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,monospace;
+  --max:1180px;
 }
-</script>
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{background:var(--noche);color:var(--texto);font:400 17px/1.65 var(--f-cuerpo);-webkit-font-smoothing:antialiased;padding-left:max(0px,env(safe-area-inset-left,0px));padding-right:max(0px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--noche)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--oro);outline-offset:3px;border-radius:6px}
+.env{max-width:var(--max);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{margin:0;font-family:var(--f-titulo);font-weight:600;letter-spacing:-.025em;line-height:1.1;text-wrap:balance}
+p{margin:0}
+.sub{color:var(--texto-2);max-width:60ch}
+.mono{font-family:var(--f-mono)}
+
+/* cabecera */
+#fondo{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block;transition:opacity 1.2s ease}
+#fondo.apaga{opacity:0}
+main,footer{position:relative;z-index:1}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:8;background:rgba(15,27,49,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--linea)}
+.barra{display:flex;align-items:center;gap:28px;height:70px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:19px;color:#C7D3E8;white-space:nowrap}
+.marca b{color:#fff;font-weight:700}
+.marca svg{width:38px;height:32px;flex:none}
+.wm{display:grid;line-height:1;justify-items:center}.wm b{font-size:20px;letter-spacing:.17em;font-weight:700;color:#fff;margin-right:-.17em}.wm i{font-style:normal;font-size:8.5px;font-weight:600;letter-spacing:.42em;color:#C7D3E8;display:flex;align-items:center;gap:6px;margin-top:5px;margin-right:-.42em}.wm i::before,.wm i::after{content:"";height:1px;width:14px;background:#E5A93D}
+.menu{display:flex;gap:4px;list-style:none;margin:0 0 0 12px;padding:0}
+.menu a{display:block;text-decoration:none;color:var(--texto-2);font-size:15px;font-weight:500;padding:8px 14px;border-radius:8px}
+.menu a:hover{color:var(--texto);background:var(--noche-2)}
+.menu a[aria-current="page"]{color:#fff;background:var(--noche-3)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;font:600 15px var(--f-cuerpo);padding:12px 20px;border-radius:10px;border:1px solid transparent;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.btn.oro{background:var(--oro);color:#14203A}
+.btn.oro:hover{background:var(--oro-2)}
+.btn.sec{background:transparent;border-color:var(--linea-2);color:var(--texto)}
+.btn.sec:hover{border-color:var(--texto-2)}
+.btn svg{width:18px;height:18px}
+.barra .menu{margin-left:auto}
+.hamb{display:none;margin-left:auto;background:none;border:1px solid var(--linea-2);color:var(--texto);border-radius:10px;width:44px;height:44px;cursor:pointer}
+@media (max-width:980px){
+  .menu{display:none;position:absolute;top:70px;left:0;right:0;flex-direction:column;gap:2px;margin:0;padding:12px max(20px,env(safe-area-inset-right,0px)) 18px max(20px,env(safe-area-inset-left,0px));background:var(--noche);border-bottom:1px solid var(--linea)}
+  .menu.abierto{display:flex}
+  .menu a{padding:12px 14px;font-size:16px}
+  .hamb{display:inline-grid;place-items:center}
+  .barra .btn{display:none}
+}
+
+/* vistas */
+main{min-height:calc(100vh - 70px - 150px)}
+.vista{padding-block:72px 88px;animation:entra .35s ease both}
+@keyframes entra{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+.cab{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:48px}
+.cab h1{font-size:clamp(34px,4.4vw,54px)}
+.migas{font:500 13px var(--f-mono);color:var(--oro);margin-bottom:14px}
+@media (max-width:860px){.cab{grid-template-columns:1fr;gap:16px}.vista{padding-block:48px 64px}}
+
+/* inicio */
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:60px;align-items:center;position:relative}
+.hero::before{content:"";position:absolute;inset:-160px -80px auto 40%;height:560px;background:radial-gradient(closest-side,rgba(229,169,61,.12),transparent 70%),radial-gradient(closest-side at 70% 60%,rgba(120,150,210,.16),transparent 70%);pointer-events:none;z-index:0}
+.hero > *{position:relative;z-index:1;min-width:0}
+.hero h1{font-size:clamp(40px,5.4vw,70px);font-weight:600}
+.hero .sub{font-size:19px;margin-top:22px}
+.acc{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+@media (max-width:980px){.hero{grid-template-columns:1fr;gap:40px}}
+
+.hacemos{list-style:none;margin:0;padding:8px 0;background:var(--noche-2);border:1px solid var(--linea-2);border-radius:20px;box-shadow:0 30px 70px -30px rgba(0,0,0,.6)}
+.hacemos li{display:flex;gap:18px;padding:20px 28px;border-bottom:1px solid var(--linea)}
+.hacemos li:last-child{border-bottom:0}
+.hacemos span{font:500 14px var(--f-mono);color:var(--oro);padding-top:3px}
+.hacemos strong{font-size:18px;font-weight:600}
+.hacemos p{color:var(--texto-2);font-size:15.5px;margin-top:3px}
+.editor{background:var(--panel);border:1px solid var(--linea-2);border-radius:16px;box-shadow:0 30px 70px -30px rgba(0,0,0,.65);overflow:hidden}
+.ed-top{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--linea)}
+.ed-top i{width:11px;height:11px;border-radius:50%;background:#2A3A5C}
+.ed-top span{margin-left:10px;font:500 12.5px var(--f-mono);color:var(--texto-3)}
+.editor pre{margin:0;padding:20px 22px;font:400 13.5px/1.75 var(--f-mono);color:#CBD5E8;overflow-x:auto}
+.c{color:#5F6F8D}.k{color:var(--azul)}.f{color:var(--oro)}.s{color:var(--oro-2)}
+.term{border-top:1px solid var(--linea);background:#08111F;padding:13px 22px 15px;font:400 13px/1.8 var(--f-mono);color:var(--texto-2)}
+.term .ok{color:var(--ok)}
+.cursor{display:inline-block;width:8px;height:15px;background:var(--oro);vertical-align:-2px;animation:parp 1.1s steps(1) infinite}
+@keyframes parp{50%{opacity:0}}
+
+.atajos{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:72px;background:var(--linea);border:1px solid var(--linea);border-radius:16px;overflow:hidden}
+.atajo{background:var(--noche);padding:26px 28px;text-decoration:none;display:grid;gap:6px;transition:background .15s}
+.atajo:hover{background:var(--noche-2)}
+.atajo strong{font-size:17px;font-weight:600}
+.atajo span{color:var(--texto-2);font-size:15px}
+.atajo em{font-style:normal;color:var(--oro);font-size:14px;font-weight:600;margin-top:6px}
+@media (max-width:760px){.atajos{grid-template-columns:1fr}}
+
+/* servicios */
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--linea);border:1px solid var(--linea);border-radius:18px;overflow:hidden}
+.celda{background:var(--noche);padding:32px 34px 34px;min-width:0}
+.celda h3{font-size:21px}
+.celda p{color:var(--texto-2);margin-top:10px}
+.chips{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{font:400 12.5px var(--f-mono);color:var(--texto-2);border:1px solid var(--linea-2);border-radius:6px;padding:4px 9px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}.celda{padding:26px 22px}}
+.nota{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;padding:24px 28px;border:1px dashed var(--linea-2);border-radius:16px}
+.nota p{color:var(--texto-2);max-width:62ch}
+.nota strong{color:var(--texto)}
+
+/* ingenieria */
+.practicas{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.practica{border-top:1px solid var(--linea-2);padding-top:20px}
+.practica h3{font-size:18px}
+.practica p{color:var(--texto-2);margin-top:8px;font-size:16px}
+@media (max-width:980px){.practicas{grid-template-columns:1fr 1fr}}
+@media (max-width:540px){.practicas{grid-template-columns:1fr}}
+.stack{margin-top:56px;display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:start;padding-top:28px;border-top:1px solid var(--linea)}
+.stack h3{font-size:17px;color:var(--texto-2);font-weight:500}
+.stack ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.stack li{font:400 14px var(--f-mono);padding:8px 14px;border-radius:8px;background:var(--noche-2);border:1px solid var(--linea)}
+@media (max-width:700px){.stack{grid-template-columns:1fr}}
+.proceso{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;counter-reset:p}
+.proceso li{counter-increment:p}
+.proceso li::before{content:"Paso " counter(p);display:block;font:500 13px var(--f-mono);color:var(--oro);padding-bottom:12px;margin-bottom:16px;border-bottom:1px solid var(--linea-2)}
+.proceso h3{font-size:18px}
+.proceso p{color:var(--texto-2);margin-top:8px;font-size:16px}
+@media (max-width:980px){.proceso{grid-template-columns:1fr 1fr}}
+@media (max-width:540px){.proceso{grid-template-columns:1fr}}
+.sec-titulo{font-size:24px;margin-top:72px}
+
+/* producto */
+.producto{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--linea-2);border-radius:22px;overflow:hidden;background:linear-gradient(140deg,var(--noche-2),var(--noche))}
+.producto .txt{padding:44px;min-width:0}
+.producto .txt p{color:var(--texto-2);margin-top:14px}
+.estado{display:inline-block;font-size:13px;font-weight:600;color:var(--oro);border:1px solid rgba(229,169,61,.4);border-radius:999px;padding:4px 12px;margin-bottom:18px}
+.producto h2{font-size:clamp(28px,3vw,38px)}
+.mods{display:grid;grid-template-columns:1fr 1fr;border-left:1px solid var(--linea)}
+.mod{padding:24px 26px;border-bottom:1px solid var(--linea);min-width:0}
+.mod:nth-child(odd){border-right:1px solid var(--linea)}
+.mod:nth-last-child(-n+2){border-bottom:0}
+.mod strong{display:block;font-weight:600}
+.mod span{color:var(--texto-2);font-size:14px}
+@media (max-width:980px){.producto{grid-template-columns:1fr}.mods{border-left:0;border-top:1px solid var(--linea)}.producto .txt{padding:30px 22px}}
+@media (max-width:520px){.mods{grid-template-columns:1fr}.mod:nth-child(odd){border-right:0}.mod:nth-last-child(2){border-bottom:1px solid var(--linea)}}
+.nucleo{margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.nucleo div{padding:22px 0 0;border-top:1px solid var(--linea-2)}
+.nucleo strong{display:block;font-weight:600}
+.nucleo span{color:var(--texto-2);font-size:15px}
+@media (max-width:760px){.nucleo{grid-template-columns:1fr}}
+
+/* apps del producto */
+.prod-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.app{grid-column:span 1;background:var(--noche-2);border:1px solid var(--linea);border-radius:18px;padding:26px 24px;min-width:0}
+.app.destacada{grid-column:span 2;background:linear-gradient(150deg,var(--noche-3),var(--noche-2));border-color:rgba(229,169,61,.35);padding:32px 30px}
+.etq{font:500 12.5px var(--f-mono);color:var(--oro);margin-bottom:10px}
+.app h3{font-size:20px}.app.destacada h3{font-size:clamp(24px,2.4vw,30px)}
+.app > p:not(.etq){color:var(--texto-2);margin-top:8px}
+.app ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:9px}
+.app li{position:relative;padding-left:20px;color:var(--texto-2);font-size:15.5px;line-height:1.45}
+.app li::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;border-radius:2px;background:var(--oro)}
+.app.destacada li{color:var(--texto)}
+@media (max-width:980px){.apps{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.apps{grid-template-columns:1fr}.app.destacada{grid-column:span 1;padding:26px 22px}}
+
+.faq{margin-top:64px}
+.faq-lista{margin-top:20px;border-top:1px solid var(--linea-2)}
+.faq details{border-bottom:1px solid var(--linea)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:20px 4px;font-size:18px;font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--oro);font-size:22px;line-height:1;flex:none}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--texto-2);padding:0 4px 20px;max-width:75ch}
+.legal{grid-column:1/-1;margin-top:8px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;scroll-margin-top:100px}
+.legal h2{grid-column:1/-1;font-size:22px;margin-top:24px}
+.legal a{display:grid;gap:4px;padding:20px 22px;border:1px solid var(--linea-2);border-radius:14px;text-decoration:none;background:var(--noche-2)}
+.legal a:hover{border-color:var(--oro)}
+.legal strong{font-weight:600}.legal span{color:var(--texto-2);font-size:14.5px}
+@media (max-width:900px){.legal{grid-template-columns:1fr}}
+.crm{margin-top:64px}
+.crm-grid{margin-top:24px;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--linea);border:1px solid var(--linea);border-radius:18px;overflow:hidden}
+.crm-mod{background:var(--noche);padding:24px 22px;min-width:0}
+.crm-mod h3{font-size:17px;color:var(--oro-2)}
+.crm-mod ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.crm-mod li{color:var(--texto-2);font-size:15px;line-height:1.45;padding-left:14px;position:relative}
+.crm-mod li::before{content:"";position:absolute;left:0;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--azul)}
+@media (max-width:1080px){.crm-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.crm-grid{grid-template-columns:1fr}}
+/* empresa */
+.empresa{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start}
+.empresa .sub + .sub{margin-top:14px}
+dl{margin:0;border-top:1px solid var(--linea-2)}
+dl div{display:grid;grid-template-columns:190px 1fr;gap:16px;padding:15px 0;border-bottom:1px solid var(--linea)}
+dt{color:var(--texto-3);font-size:15px}
+dd{margin:0;min-width:0}
+@media (max-width:900px){.empresa{grid-template-columns:1fr}dl div{grid-template-columns:1fr;gap:2px}}
+
+/* contacto */
+.contacto{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.canales{display:grid;gap:12px}
+.canal{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 22px;border:1px solid var(--linea-2);border-radius:14px;min-width:0}
+.canal small{display:block;color:var(--texto-3);font-size:13px}
+.canal strong{font-weight:600;word-break:break-word}
+.canal .acciones{display:flex;gap:8px;flex:none}
+.mini{font:600 13px var(--f-cuerpo);padding:8px 12px;border-radius:8px;border:1px solid var(--linea-2);background:transparent;color:var(--texto);text-decoration:none;cursor:pointer}
+.mini:hover{border-color:var(--oro);color:var(--oro)}
+.wa-grande{display:flex;gap:16px;align-items:center;padding:26px;border-radius:18px;background:linear-gradient(135deg,#1A3A2A,#13283F);border:1px solid rgba(127,216,166,.3);text-decoration:none;margin-bottom:12px}
+.wa-grande svg{width:44px;height:44px;flex:none}
+.wa-grande strong{display:block;font-size:19px}
+.wa-grande span{color:var(--texto-2);font-size:15px}
+@media (max-width:900px){.contacto{grid-template-columns:1fr}}
+
+/* whatsapp flotante */
+.wa{position:fixed;right:calc(22px + env(safe-area-inset-right,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:9;display:flex;align-items:center;gap:10px;padding:13px 18px 13px 14px;border-radius:999px;background:#1FA855;color:#fff;text-decoration:none;font-weight:600;font-size:15px;box-shadow:0 12px 30px -10px rgba(0,0,0,.6)}
+.wa:hover{background:#22B95E}
+.wa svg{width:24px;height:24px}
+@media (max-width:540px){.wa span{display:none}.wa{padding:14px}}
+
+/* pie */
+footer{border-top:1px solid var(--linea);padding-block:28px 34px;color:var(--texto-3);font-size:14px}
+.pie{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 28px}
+.pie nav{display:flex;flex-wrap:wrap;gap:18px}
+.pie a{text-decoration:none;color:var(--texto-2)}
+.pie a:hover{color:var(--texto)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--texto);color:var(--noche);padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;z-index:11}
+@media (prefers-reduced-motion:reduce){.vista{animation:none}.cursor{animation:none}*{transition:none!important}}
+</style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="lg1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E4EBF7"/><stop offset="1" stop-color="#8EA9D6"/></linearGradient>
+    <linearGradient id="lg2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C9D6EC"/><stop offset="1" stop-color="#7393C6"/></linearGradient>
+    <symbol id="logo" viewBox="0 0 48 40"><path d="M1 1 L24 11 L47 1 L41 9 L24 17 L7 9Z" fill="url(#lg1)"/><path d="M7 13 L24 21 L41 13 L36 20.5 L24 27 L12 20.5Z" fill="url(#lg2)"/><path d="M14 26 L24 31 L34 26 L30.5 32.5 L24 37 L17.5 32.5Z" fill="#E5A93D"/></symbol>
+    <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5.1 5.2-1.4A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3a8.2 8.2 0 1 1 7 3.9Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4 5.2 5.2 0 0 0 3.2.7 2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3Z"/></symbol>
+  </defs>
+</svg>
 
-<a class="skip-link" href="#contenido">Saltar al contenido principal</a>
-
-<header class="site-header" data-header>
-  <div class="container header-inner">
-    <a class="brand" href="/" aria-label="ValkiriaCloud, ir al inicio">
-      <img class="brand-mark" src="/assets/img/valkiria-isotipo.svg?v=20261029-001" alt="" width="37" height="28">
-      <span>Valkiria<span class="brand-word">Cloud</span></span>
-    </a>
-    <nav class="primary-nav" aria-label="Navegación principal">
-      <ul>
-        <li><a href="/aplicaciones/">Aplicaciones</a></li>
-        <li><a href="/#como">Cómo trabajamos</a></li>
-        <li><a href="/#contacto">Contacto</a></li>
-      </ul>
-    </nav>
-    <div class="header-actions">
-      <a class="btn btn--primary" href="/aplicaciones/">Ingresar</a>
-    </div>
-    <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Abrir menú de navegación">
-      <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
-  </div>
-  <nav class="mobile-nav" id="mobile-nav" aria-label="Navegación móvil" hidden>
-    <ul>
-      <li><a href="/aplicaciones/">Aplicaciones</a></li>
-      <li><a href="/#como">Cómo trabajamos</a></li>
-      <li><a href="/#contacto">Contacto</a></li>
+<canvas id="fondo" aria-hidden="true"></canvas>
+<header>
+  <div class="env barra">
+    <a class="marca" href="#inicio" aria-label="Valkiria Technology, inicio"><svg aria-hidden="true"><use href="#logo"/></svg><span class="wm"><b>VALKIRIA</b><i>TECHNOLOGY</i></span></a>
+    <ul class="menu" id="menu">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#ingenieria">Ingeniería</a></li>
+      <li><a href="#valkiriacloud">ValkiriaCloud</a></li>
+      <li><a href="#empresa">Empresa</a></li>
+      <li><a href="#contacto">Contacto</a></li>
     </ul>
-    <div class="mobile-actions">
-      <a class="btn btn--primary" href="/aplicaciones/">Ingresar</a>
-    </div>
-  </nav>
+    <button class="hamb" id="hamb" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  </div>
 </header>
 
 <main id="contenido">
-
-  <!-- ============================ HERO ============================ -->
-  <section class="hero" id="inicio">
-    <div class="container hero-grid">
+  <!-- INICIO -->
+  <section class="vista env" data-vista="inicio" aria-labelledby="t-inicio">
+    <div class="hero">
       <div>
-        <span class="eyebrow">Valkiria Technology</span>
-        <h1>Aplicaciones prácticas para operar cada área de tu negocio</h1>
-        <p class="hero-lead">
-          ValkiriaCloud reúne las aplicaciones que desarrollamos. Cada una resuelve una
-          operación concreta, con el mismo cuidado por los datos y el mismo estilo de trabajo.
-          Hoy está disponible la plataforma para proveedores de internet.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn--primary btn--lg" href="/aplicaciones/">Ver aplicaciones</a>
-          <a class="btn btn--secondary btn--lg" href="#contacto">Hablar con nosotros</a>
+        <h1 id="t-inicio">Forjamos el software de tu operación</h1>
+        <p class="sub">Somos una empresa de ingeniería de software en Cali. Diseñamos, programamos y operamos aplicaciones a la medida para empresas que necesitan que su sistema funcione todos los días.</p>
+        <div class="acc">
+          <a class="btn oro" href="https://wa.me/573334012896?text=Hola%20Valkiria%20Technology%2C%20quiero%20hablar%20de%20un%20proyecto" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Escríbenos por WhatsApp</a>
+          <a class="btn sec" href="#servicios">Ver servicios</a>
         </div>
       </div>
+      <ul class="hacemos" aria-label="Lo que hacemos">
+        <li><span>01</span><div><strong>Análisis</strong><p>Entendemos tu proceso antes de escribir una línea de código.</p></div></li>
+        <li><span>02</span><div><strong>Diseño y desarrollo</strong><p>Aplicaciones web y móviles a la medida de tu empresa.</p></div></li>
+        <li><span>03</span><div><strong>Integración</strong><p>Conectamos tu sistema con pagos, correo, facturación y otros servicios.</p></div></li>
+        <li><span>04</span><div><strong>Operación y soporte</strong><p>Alojamos, mantenemos y mejoramos lo que construimos.</p></div></li>
+      </ul>
+    </div>
+    <div class="atajos">
+      <a class="atajo" href="#servicios"><strong>Software a la medida</strong><span>Aplicaciones construidas sobre tu proceso real.</span><em>Ver servicios</em></a>
+      <a class="atajo" href="#valkiriacloud"><strong>ValkiriaCloud</strong><span>Nuestra plataforma para proveedores de internet.</span><em>Conocer el producto</em></a>
+      <a class="atajo" href="#empresa"><strong>Empresa formal</strong><span>NIT 902.104.854-2, con domicilio en Cali.</span><em>Ver datos de la empresa</em></a>
+    </div>
+  </section>
 
+  <!-- SERVICIOS -->
+  <section class="vista env" data-vista="servicios" aria-labelledby="t-serv" hidden>
+    <div class="cab">
+      <div><p class="migas">Servicios</p><h1 id="t-serv">Lo que hacemos por tu empresa</h1></div>
+      <p class="sub">Desarrollo de sistemas informáticos de principio a fin: análisis, diseño, programación, pruebas y puesta en marcha.</p>
+    </div>
+    <div class="grid2">
+      <div class="celda"><h3>Software a la medida</h3><p>Aplicaciones web construidas sobre tu proceso real, no sobre una plantilla genérica.</p><ul class="chips"><li>operación</li><li>cartera</li><li>inventarios</li><li>agendas</li></ul></div>
+      <div class="celda"><h3>Plataformas multiempresa</h3><p>Sistemas con empresas, zonas, roles y permisos, y portales para tus clientes y tu personal de campo.</p><ul class="chips"><li>portal de clientes</li><li>app del técnico</li><li>consola administrativa</li></ul></div>
+      <div class="celda"><h3>Integraciones</h3><p>Conectamos tu sistema con los servicios que ya usas para que nada se digite dos veces.</p><ul class="chips"><li>pasarelas de pago</li><li>WhatsApp</li><li>facturación electrónica</li><li>APIs</li></ul></div>
+      <div class="celda"><h3>Infraestructura y operación</h3><p>Alojamos, monitoreamos y actualizamos tus aplicaciones en servidores propios, con respaldo y soporte.</p><ul class="chips"><li>servidores Linux</li><li>redes y VPN</li><li>copias de seguridad</li></ul></div>
+    </div>
+    <div class="nota">
+      <p><strong>¿Tu empresa maneja un proceso en papel o en hojas de cálculo?</strong> Ese suele ser el mejor punto de partida para una aplicación a la medida.</p>
+      <a class="btn sec" href="#contacto">Contarnos tu caso</a>
+    </div>
+  </section>
+
+  <!-- INGENIERIA -->
+  <section class="vista env" data-vista="ingenieria" aria-labelledby="t-ing" hidden>
+    <div class="cab">
+      <div><p class="migas">Ingeniería</p><h1 id="t-ing">Cómo construimos</h1></div>
+      <p class="sub">Las mismas prácticas que usamos en nuestros productos las aplicamos en cada proyecto de un cliente.</p>
+    </div>
+    <div class="practicas">
+      <div class="practica"><h3>Todo versionado</h3><p>Cada cambio queda registrado en control de versiones, con historia y responsable.</p></div>
+      <div class="practica"><h3>Pruebas antes de publicar</h3><p>Ningún cambio llega a producción si rompe una prueba automática.</p></div>
+      <div class="practica"><h3>Despliegues reversibles</h3><p>Respaldo antes de cada actualización y forma de volver atrás si algo falla.</p></div>
+      <div class="practica"><h3>Seguridad desde el diseño</h3><p>Datos cifrados, permisos por rol y auditoría de las acciones sensibles.</p></div>
+    </div>
+    <h2 class="sec-titulo">Cómo trabajamos contigo</h2>
+    <ol class="proceso">
+      <li><h3>Entendemos tu operación</h3><p>Vemos cómo se hace hoy el trabajo y dónde se pierde tiempo o dinero.</p></li>
+      <li><h3>Acordamos el alcance</h3><p>Definimos qué resuelve la aplicación, el tiempo y la inversión.</p></li>
+      <li><h3>Construimos por etapas</h3><p>Entregas funcionales que pruebas con tu equipo y ajustamos juntos.</p></li>
+      <li><h3>Operamos y acompañamos</h3><p>La dejamos en producción, con soporte, respaldo y mejoras.</p></li>
+    </ol>
+    <div class="stack">
+      <h3>Tecnologías que usamos</h3>
+      <ul><li>Python</li><li>FastAPI</li><li>JavaScript</li><li>SQL</li><li>Linux</li><li>nftables</li><li>WireGuard</li><li>MikroTik RouterOS</li><li>Git</li></ul>
+    </div>
+  </section>
+
+  <!-- VALKIRIACLOUD -->
+  <section class="vista env" data-vista="valkiriacloud" aria-labelledby="t-prod" hidden>
+    <div class="cab">
+      <div><p class="migas">Producto propio</p><h1 id="t-prod">ValkiriaCloud</h1></div>
+      <p class="sub">Nuestra aplicación para proveedores de internet: toda la operación del ISP en una sola plataforma, para una o varias empresas.</p>
+    </div>
+    <div class="prod-cta">
+      <span class="estado">Disponible · en producción</span>
+      <div class="acc" style="margin-top:0"><a class="btn oro" href="https://wa.me/573334012896?text=Hola%2C%20quiero%20una%20demostraci%C3%B3n%20de%20ValkiriaCloud" target="_blank" rel="noopener">Solicitar una demostración</a><a class="btn sec" href="https://isp.valkiriacloud.com/" target="_blank" rel="noopener">Ingresar a la plataforma</a></div>
+    </div>
+    <div class="apps">
+      <article class="app destacada">
+        <p class="etq">Gestión comercial · CRM</p>
+        <h3>Valkiria Control</h3>
+        <p>Clientes, contratos y cobro de todas tus empresas y zonas en un solo lugar.</p>
+        <ul><li>Ficha del cliente, altas, suspensiones y bajas</li><li>Contratos con firma en línea</li><li>Facturación, cartera y acuerdos de pago</li><li>Corte por mora y reconexión automática al pagar</li><li>Tickets de soporte</li></ul>
+      </article>
+      <article class="app destacada">
+        <p class="etq">Red · servidor del ISP</p>
+        <h3>Valkiria Core</h3>
+        <p>El servidor que entrega internet a tus clientes, administrado desde la plataforma.</p>
+        <ul><li>Bifrost: balanceo de proveedores con salida automática del que falla</li><li>PPPoE, DHCP e IP fija; IPv4 e IPv6</li><li>Control de velocidad y consumo por cliente</li><li>Firewall, DNS propio y VPN de gestión</li><li>Alertas, diagnóstico y terminal Heimdall</li></ul>
+      </article>
+      <article class="app">
+        <p class="etq">Campo</p>
+        <h3>App de técnicos</h3>
+        <ul><li>Instalaciones con calendario</li><li>Mantenimientos y soporte</li><li>Pensada para el celular</li></ul>
+      </article>
+      <article class="app">
+        <p class="etq">Logística</p>
+        <h3>Inventario y bodegas</h3>
+        <ul><li>Bodegas, lotes y movimientos</li><li>Seriales con custodia</li><li>Auditoría de equipos</li></ul>
+      </article>
+      <article class="app">
+        <p class="etq">Clientes</p>
+        <h3>Portal y pagos en línea</h3>
+        <ul><li>Consulta de facturas</li><li>Enlace de pago por correo y WhatsApp</li><li>Servicio reactivado al pagar</li></ul>
+      </article>
+      <article class="app">
+        <p class="etq">Administración</p>
+        <h3>Multiempresa y seguridad</h3>
+        <ul><li>Aislamiento por empresa y zona</li><li>Roles y permisos</li><li>Registro de acciones sensibles</li></ul>
+      </article>
+    </div>
+    <div class="crm">
+      <p class="etq">Valkiria Control por dentro</p>
+      <h2 class="sec-titulo" style="margin-top:6px">Todo lo que tu equipo usa cada día</h2>
+      <p class="sub" style="margin-top:10px">Un solo sistema para el área comercial, la facturación, los técnicos, la bodega y la red.</p>
+      <div class="crm-grid"><div class="crm-mod"><h3>Comercial · CRM</h3><ul><li>Ficha completa del cliente con historial de servicios, pagos y soporte</li><li>Altas de servicio por plan y zona</li><li>Contratos digitales con firma en línea y PDF</li><li>Suspensiones, reactivaciones y bajas con motivo</li></ul></div><div class="crm-mod"><h3>Facturación y cartera</h3><ul><li>Facturación por período y detalle descargable</li><li>Cartera y acuerdos de pago con cuotas</li><li>Comprobantes de pago con revisión</li><li>Corte por mora y reconexión automática al pagar</li></ul></div><div class="crm-mod"><h3>Pagos en línea</h3><ul><li>Pasarelas de pago por empresa y por zona</li><li>Enlace de pago directo por correo y WhatsApp</li><li>Portal del cliente para consultar y pagar</li></ul></div><div class="crm-mod"><h3>Gastos y cierres</h3><ul><li>Registro de gastos por empresa</li><li>Cierres mensuales y reportes de ingresos</li><li>Panel principal con el resumen del negocio</li></ul></div><div class="crm-mod"><h3>Operación</h3><ul><li>Tickets de soporte con seguimiento</li><li>Instalaciones con calendario</li><li>Mantenimientos y visitas técnicas</li><li>Portal del técnico en el celular</li></ul></div><div class="crm-mod"><h3>Logística</h3><ul><li>Bodegas, inventario y movimientos</li><li>Equipos por serial con custodia</li><li>Equipos instalados por cliente</li></ul></div><div class="crm-mod"><h3>Red</h3><ul><li>Equipos MikroTik con estado y salud en vivo</li><li>Servicios de red, IP y capacidad</li><li>Integridad y centro de red</li><li>Automatizaciones de red</li></ul></div><div class="crm-mod"><h3>Administración</h3><ul><li>Varias empresas y zonas en una sola cuenta</li><li>Roles y permisos por usuario</li><li>Registro de acciones sensibles</li></ul></div></div>
+    </div>
+    <div class="stack">
+      <h3>Integraciones</h3>
+      <ul><li>MikroTik RouterOS</li><li>OLT</li><li>RADIUS</li><li>Nuplin TV</li><li>Correo SMTP</li><li>ComboPay</li><li>OnePay</li><li>MercadoPago</li><li>PayU</li></ul>
+    </div>
+    <div class="faq">
+      <h2 class="sec-titulo" style="margin-top:0">Preguntas frecuentes</h2>
+      <div class="faq-lista"><details><summary>¿Para quién es ValkiriaCloud?</summary><p>Para proveedores de internet que quieren manejar clientes, cobro, técnicos, inventario y red desde un solo sistema, con una o varias empresas y zonas.</p></details><details><summary>¿Con qué equipos de red se integra?</summary><p>Con routers MikroTik RouterOS, OLT, servidores RADIUS y con Valkiria Core, nuestro servidor para el ISP, que entrega PPPoE, DHCP, IP fija, IPv4 e IPv6, balanceo de proveedores y firewall.</p></details><details><summary>¿Cómo funciona el cobro?</summary><p>La plataforma factura por período, registra pagos y comprobantes, permite acuerdos con cuotas y corta por mora según reglas configurables. Con las pasarelas de pago en línea, el cliente paga desde un enlace y su servicio se reactiva solo.</p></details><details><summary>¿Mis técnicos y clientes tienen acceso?</summary><p>Sí. El técnico tiene su propio portal pensado para el celular, con sus instalaciones y mantenimientos, y el cliente tiene un portal para ver y pagar sus facturas.</p></details><details><summary>¿Quién controla los permisos?</summary><p>Cada empresa define sus roles y permisos, y puede limitar a cada usuario a ciertas zonas. Las acciones sensibles quedan registradas.</p></details><details><summary>¿Puedo traer mis datos actuales?</summary><p>Sí. Te acompañamos en la migración de clientes, planes y saldos desde tu sistema actual.</p></details><details><summary>¿Cómo empiezo?</summary><p>Escríbenos por WhatsApp y agendamos una demostración con datos de ejemplo.</p></details></div>
+      <div class="nota" style="margin-top:28px"><p><strong>¿Quieres verla funcionando?</strong> Te mostramos la plataforma con datos de ejemplo.</p><a class="btn oro" href="https://wa.me/573334012896?text=Hola%2C%20quiero%20una%20demostraci%C3%B3n%20de%20ValkiriaCloud" target="_blank" rel="noopener">Solicitar una demostración</a></div>
+    </div>
+  </section>
+
+  <!-- EMPRESA -->
+  <section class="vista env" data-vista="empresa" aria-labelledby="t-emp" hidden>
+    <div class="empresa">
       <div>
-        <div class="product" aria-hidden="true">
-          <div class="product-bar">
-            <div class="product-dots"><span></span><span></span><span></span></div>
-            <p class="product-url">valkiriacloud.com/aplicaciones</p>
-          </div>
-          <div class="product-main launcher">
-            <p class="product-title">Aplicaciones</p>
-            <div class="launcher-row launcher-row--active">
-              <span class="launcher-mark">ISP</span>
-              <span class="launcher-text">
-                <b>Plataforma ISP</b>
-                <span>Clientes, facturación, red y logística</span>
-              </span>
-              <span class="status status--ok">Disponible</span>
-            </div>
-            <div class="launcher-row launcher-row--empty">
-              <span class="launcher-mark">+</span>
-              <span class="launcher-text">
-                <b>Tu próxima aplicación</b>
-                <span>Cuéntanos qué proceso quieres resolver</span>
-              </span>
-            </div>
-          </div>
-        </div>
-        <p class="product-caption">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg>
-          <span>Composición ilustrativa de la página de aplicaciones.</span>
-        </p>
+        <p class="migas">Empresa</p>
+        <h1 id="t-emp" style="font-size:clamp(34px,4.4vw,52px)">Una empresa colombiana formalmente constituida</h1>
+        <p class="sub" style="margin-top:20px">Valkiria Technology S.A.S. es una sociedad dedicada al desarrollo de sistemas informáticos, con sede en Cali.</p>
+        <p class="sub">Firmamos contrato en cada proyecto y emitimos factura con todos los requisitos legales.</p>
+      </div>
+      <dl>
+        <div><dt>Razón social</dt><dd>Valkiria Technology S.A.S.</dd></div>
+        <div><dt>Sigla</dt><dd>VKTECH S.A.S.</dd></div>
+        <div><dt>NIT</dt><dd class="mono">902.104.854-2</dd></div>
+        <div><dt>Ciudad</dt><dd>Cali, Colombia</dd></div>
+      </dl>
+      <div class="legal" id="legal-docs">
+        <h2>Documentos legales</h2>
+        <a href="/privacidad/"><strong>Política de tratamiento de datos personales</strong><span>Ley 1581 de 2012 y Decreto 1377 de 2013</span></a>
+        <a href="/terminos/"><strong>Términos y condiciones</strong><span>Uso del sitio y de la plataforma ValkiriaCloud</span></a>
+        <a href="/eliminacion-datos/"><strong>Eliminación de datos</strong><span>Solicitudes de titulares: consulta, corrección o supresión</span></a>
       </div>
     </div>
   </section>
 
-  <!-- ==================== APLICACIONES ==================== -->
-  <section class="section" id="aplicaciones">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Aplicaciones</span>
-        <h2>Una aplicación por cada problema de operación</h2>
-        <p>
-          En lugar de una suite que intenta cubrirlo todo, construimos herramientas
-          enfocadas. Estas son las que puedes usar hoy.
-        </p>
+  <!-- CONTACTO -->
+  <section class="vista env" data-vista="contacto" aria-labelledby="t-con" hidden>
+    <div class="contacto">
+      <div>
+        <p class="migas">Contacto</p>
+        <h1 id="t-con" style="font-size:clamp(34px,4.4vw,52px)">Hablemos de tu proyecto</h1>
+        <p class="sub" style="margin-top:20px">Cuéntanos qué proceso quieres mejorar. Te respondemos para agendar una conversación sin compromiso.</p>
       </div>
-
-      <div class="apps">
-        <article class="app">
-          <div class="app-head">
-            <span class="app-tag">ISP</span>
-            <span class="status status--ok">Disponible</span>
-          </div>
-          <h3>Plataforma ISP</h3>
-          <p>
-            Clientes y contratos, facturación y recaudo, red, logística e instalaciones
-            para proveedores de internet que operan varias empresas y zonas.
-          </p>
-          <ul class="app-meta" aria-label="Alcance de la aplicación">
-            <li class="product-chip">Multiempresa</li>
-            <li class="product-chip">Roles y permisos</li>
-            <li class="product-chip">Portal de clientes y técnicos</li>
-          </ul>
-          <div class="app-actions">
-            <a class="btn btn--primary" href="https://isp.valkiriacloud.com/">Ingresar</a>
-            <a class="btn btn--secondary" href="/isp/">Conocer la plataforma</a>
-          </div>
-        </article>
-
-        <article class="app app--custom">
-          <div class="app-head">
-            <span class="app-tag">A tu medida</span>
-          </div>
-          <h3>¿Otra área de tu operación?</h3>
-          <p>
-            Si tienes un proceso que hoy resuelves con hojas de cálculo y mensajes, cuéntanos
-            cómo trabajas. Evaluamos si tiene sentido una aplicación para ese caso.
-          </p>
-          <div class="app-actions">
-            <a class="btn btn--secondary" href="#contacto">Contarnos mi caso</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== CÓMO TRABAJAMOS ==================== -->
-  <section class="section section--muted" id="como">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Cómo trabajamos</span>
-        <h2>Software que parte de tu operación real</h2>
-        <p>
-          Nos interesa que la aplicación se use todos los días, no que se vea bien en una
-          presentación.
-        </p>
-      </div>
-
-      <ol class="method">
-        <li>
-          <span class="flow-num" aria-hidden="true">01</span>
-          <h3>Entendemos cómo trabajas hoy</h3>
-          <p>Revisamos tu proceso tal como ocurre: quién hace qué, con qué herramientas y dónde se pierde tiempo o información.</p>
-        </li>
-        <li>
-          <span class="flow-num" aria-hidden="true">02</span>
-          <h3>Una aplicación por problema</h3>
-          <p>Cada aplicación se enfoca en un área. Así es más simple de aprender, de mantener y de mejorar.</p>
-        </li>
-        <li>
-          <span class="flow-num" aria-hidden="true">03</span>
-          <h3>La ponemos a trabajar contigo</h3>
-          <p>Definimos alcance y condiciones sobre tu caso concreto, y la aplicación se ajusta a cómo opera tu equipo.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- ==================== CONTACTO ==================== -->
-  <section class="section" id="contacto">
-    <div class="container cta">
-      <h2>Cuéntanos qué proceso quieres resolver</h2>
-      <p>
-        Escríbenos y coordinamos una conversación. Si ya operas un proveedor de internet,
-        también podemos mostrarte la plataforma ISP sobre tu propio caso.
-      </p>
-      <div class="cta-actions">
-        <a class="btn btn--primary btn--lg" href="https://wa.me/573334012896" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>
-        <a class="btn btn--secondary btn--lg" href="mailto:info@valkiriacloud.com?subject=Contacto%20desde%20ValkiriaCloud">Enviar un correo</a>
-      </div>
-      <p class="note">Correo: <a href="mailto:info@valkiriacloud.com">info@valkiriacloud.com</a> · WhatsApp +57 333 4012896</p>
-      <div class="social-note">
-        <p>También puedes encontrarnos en:</p>
-        <div class="social">
-          <a href="https://wa.me/573334012896" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.84-.2-.49-.4-.42-.55-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.83-.85 2.03s.87 2.35.99 2.51c.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.47-.28z"/></svg>Contactar por WhatsApp</a>
-          <a href="https://www.instagram.com/valkiriacloud/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.13 1.38C1.35 2.68.93 3.35.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.13.67.66 1.34 1.08 2.13 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56.79-.3 1.46-.72 2.13-1.38.66-.67 1.08-1.34 1.38-2.13.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91-.3-.79-.72-1.46-1.38-2.13C21.32 1.35 20.65.93 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm7.85-10.4a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"/></svg>ValkiriaCloud en Instagram</a>
-          <a href="https://www.facebook.com/valkiriacloud" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.96h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.09 24 18.1 24 12.07z"/></svg>ValkiriaCloud en Facebook</a>
+      <div>
+        <a class="wa-grande" href="https://wa.me/573334012896?text=Hola%20Valkiria%20Technology%2C%20quiero%20hablar%20de%20un%20proyecto" target="_blank" rel="noopener">
+          <svg aria-hidden="true" style="color:#7FD8A6"><use href="#wa"/></svg>
+          <span><strong>Escríbenos por WhatsApp</strong><span>+57 333 401 2896, respuesta en horario laboral</span></span>
+        </a>
+        <div class="canales">
+          <div class="canal"><span><small>Teléfono</small><strong class="mono">+57 302 757 8029</strong></span><span class="acciones"><button class="mini" type="button" data-copiar="+573027578029">Copiar</button></span></div>
+          <div class="canal"><span><small>Correo</small><strong>info@valkiriacloud.com</strong></span><span class="acciones"><button class="mini" type="button" data-copiar="info@valkiriacloud.com">Copiar</button></span></div>
+          <div class="canal"><span><small>Oficina</small><strong>Carrera 97 # 58-31, Cali</strong></span></div>
+          <div class="canal"><span><small>Redes</small><strong>@valkiriacloud</strong></span><span class="acciones"><a class="mini" href="https://www.instagram.com/valkiriacloud/" target="_blank" rel="noopener">Instagram</a><a class="mini" href="https://www.facebook.com/valkiriacloud" target="_blank" rel="noopener">Facebook</a></span></div>
         </div>
       </div>
     </div>
   </section>
-
 </main>
 
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a class="brand" href="/">
-          <img class="brand-mark" src="/assets/img/valkiria-isotipo.svg?v=20261029-001" alt="" width="37" height="28">
-          <span>Valkiria<span class="brand-word">Cloud</span></span>
-        </a>
-        <p>
-          Aplicaciones prácticas para la operación de tu negocio, desarrolladas por
-          Valkiria Technology.
-        </p>
-        <span class="footer-org">Valkiria Technology S.A.S.</span>
-        <div class="footer-social">
-          <a href="https://wa.me/573334012896" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.84-.2-.49-.4-.42-.55-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.83-.85 2.03s.87 2.35.99 2.51c.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.47-.28z"/></svg>
-          </a>
-          <a href="https://www.instagram.com/valkiriacloud/" target="_blank" rel="noopener noreferrer" aria-label="ValkiriaCloud en Instagram">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.13 1.38C1.35 2.68.93 3.35.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.13.67.66 1.34 1.08 2.13 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56.79-.3 1.46-.72 2.13-1.38.66-.67 1.08-1.34 1.38-2.13.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91-.3-.79-.72-1.46-1.38-2.13C21.32 1.35 20.65.93 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm7.85-10.4a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"/></svg>
-          </a>
-          <a href="https://www.facebook.com/valkiriacloud" target="_blank" rel="noopener noreferrer" aria-label="ValkiriaCloud en Facebook">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.96h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.09 24 18.1 24 12.07z"/></svg>
-          </a>
-        </div>
-      </div>
-
-      <nav class="footer-col" aria-label="Enlaces de aplicaciones">
-        <h3>Aplicaciones</h3>
-        <ul>
-          <li><a href="/aplicaciones/">Todas las aplicaciones</a></li>
-          <li><a href="/isp/">Plataforma ISP</a></li>
-          <li><a href="/aplicaciones/">Ingresar</a></li>
-        </ul>
-      </nav>
-
-      <nav class="footer-col" aria-label="Enlaces legales">
-        <h3>Legal</h3>
-        <ul>
-          <li><a href="/privacidad/">Privacidad</a></li>
-          <li><a href="/terminos/">Términos y condiciones</a></li>
-          <li><a href="/eliminacion-datos/">Eliminación de datos</a></li>
-        </ul>
-      </nav>
-
-      <nav class="footer-col" aria-label="Enlaces de contacto">
-        <h3>Contacto</h3>
-        <ul>
-          <li><a href="/#contacto">Hablar con nosotros</a></li>
-          <li><a href="mailto:info@valkiriacloud.com">info@valkiriacloud.com</a></li>
-          <li><a href="https://wa.me/573334012896" target="_blank" rel="noopener noreferrer">WhatsApp +57 333 4012896</a></li>
-        </ul>
-      </nav>
-    </div>
-
-    <p class="footer-legal">
-      VALKIRIA TECHNOLOGY S.A.S. &middot; Cali, Valle del Cauca, Colombia &middot;
-      <a href="mailto:info@valkiriacloud.com">info@valkiriacloud.com</a>
-    </p>
-
-    <div class="footer-bottom">
-      <p>&copy; <span data-year>2026</span> VALKIRIA TECHNOLOGY S.A.S. &middot; ValkiriaCloud &mdash; Aplicaciones para operar tu negocio</p>
-      <p>Hecho en Colombia</p>
-    </div>
+<footer>
+  <div class="env pie">
+    <span><b style="color:var(--texto);font-weight:600">Forjamos el software de tu operación.</b> © 2026 Valkiria Technology S.A.S. NIT 902.104.854-2. Cali, Colombia.</span>
+    <nav aria-label="Legal"><a href="/privacidad/">Política de privacidad</a><a href="/terminos/">Términos y condiciones</a><a href="/eliminacion-datos/">Eliminación de datos</a></nav>
   </div>
 </footer>
 
-<script src="/assets/js/site.js?v=20261029-001" defer></script>
+<a class="wa" href="https://wa.me/573334012896?text=Hola%20Valkiria%20Technology%2C%20quiero%20hablar%20de%20un%20proyecto" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg><span>WhatsApp</span></a>
+
+<script>
+(function(){
+  var vistas=[].slice.call(document.querySelectorAll('[data-vista]'));
+  var nombres=vistas.map(function(v){return v.dataset.vista});
+  var enlaces=[].slice.call(document.querySelectorAll('.menu a'));
+  var menu=document.getElementById('menu'), hamb=document.getElementById('hamb');
+  function mostrar(){
+    var h=(location.hash||'').replace('#','');
+    var irLegal=(h==='legal'); if(irLegal) h='empresa'; if(nombres.indexOf(h)<0) h='inicio';
+    vistas.forEach(function(v){v.hidden=v.dataset.vista!==h});
+    enlaces.forEach(function(a){ if(a.getAttribute('href')==='#'+(irLegal?'legal':h)) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+    menu.classList.remove('abierto'); hamb.setAttribute('aria-expanded','false');
+    window.scrollTo(0,0); if(irLegal){var d=document.getElementById('legal-docs'); if(d) setTimeout(function(){d.scrollIntoView({block:'start'})},30);}
+    var t=document.querySelector('[data-vista="'+h+'"] h1'); if(t){t.setAttribute('tabindex','-1');}
+  }
+  window.addEventListener('hashchange',mostrar); mostrar();
+  hamb.addEventListener('click',function(){var a=menu.classList.toggle('abierto');hamb.setAttribute('aria-expanded',a?'true':'false')});
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-copiar]'); if(!b) return;
+    var txt=b.getAttribute('data-copiar');
+    function aviso(m){var t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},1800)}
+    try{navigator.clipboard.writeText(txt).then(function(){aviso('Copiado: '+txt)},function(){aviso(txt)})}catch(_){aviso(txt)}
+  });
+})();
+</script>
+<script>
+(function(){
+  var cv=document.getElementById('fondo'),cx=cv.getContext('2d');
+  var quieto=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W=0,H=0,dpr=1,modo='red',t0=performance.now(),raf=0;
+  var ORO='229,169,61',AZ='157,184,230',CL='220,230,245';
+  var nodos=[],trazas=[],pulsos=[],cols=[];
+  function tam(){dpr=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);prep()}
+  function r(a,b){return a+Math.random()*(b-a)}
+  function prep(){
+    var area=W*H;
+    nodos=[];var n=Math.round(Math.min(90,Math.max(28,area/16000)));
+    for(var i=0;i<n;i++)nodos.push({x:r(0,W),y:r(0,H),vx:r(-.18,.18),vy:r(-.18,.18),o:Math.random()<.12});
+    pulsos=[];
+    trazas=[];var g=40,nt=Math.round(Math.min(60,Math.max(18,area/26000)));
+    for(var k=0;k<nt;k++){var x=Math.round(r(0,W)/g)*g,y=Math.round(r(0,H)/g)*g,pts=[[x,y]],dir=Math.random()<.5?0:1;
+      for(var s=0;s<4;s++){var L=Math.round(r(2,7))*g*(Math.random()<.5?-1:1);if(dir===0)x+=L;else y+=L;pts.push([x,y]);dir=1-dir}
+      var len=0;for(var q=1;q<pts.length;q++)len+=Math.abs(pts[q][0]-pts[q-1][0])+Math.abs(pts[q][1]-pts[q-1][1]);
+      trazas.push({p:pts,len:len,v:r(60,140),fase:r(0,1),oro:Math.random()<.25})}
+    var pal=['def','async','await','return','SELECT','JOIN','git push','deploy','fetch()','200 OK','commit','test ✓','import','class','{ }','=>','if','for','api/v1','POST','nginx','python','sql','json','venv','merge','build','SSL','cron','queue'];
+    cols=[];var cw=150;for(var c=0;c<Math.ceil(W/cw)+1;c++){var it=[];for(var j=0;j<14;j++)it.push({t:pal[Math.floor(Math.random()*pal.length)],o:Math.random()<.1});cols.push({x:c*cw+r(-20,20),y:r(-14*46,H*.4),v:r(8,20),it:it})}
+  }
+  function red(dt,t){
+    var D=150;
+    for(var i=0;i<nodos.length;i++){var a=nodos[i];a.x+=a.vx*dt*.06;a.y+=a.vy*dt*.06;if(a.x<-20)a.x=W+20;if(a.x>W+20)a.x=-20;if(a.y<-20)a.y=H+20;if(a.y>H+20)a.y=-20}
+    cx.lineWidth=1;
+    for(i=0;i<nodos.length;i++)for(var j=i+1;j<nodos.length;j++){var a=nodos[i],b=nodos[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<D){cx.strokeStyle='rgba('+AZ+','+(.16*(1-d/D))+')';cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke();
+        if(!quieto&&Math.random()<.0009&&pulsos.length<14)pulsos.push({a:a,b:b,k:0})}}
+    for(i=pulsos.length-1;i>=0;i--){var p=pulsos[i];p.k+=dt/900;if(p.k>=1){pulsos.splice(i,1);continue}
+      var x=p.a.x+(p.b.x-p.a.x)*p.k,y=p.a.y+(p.b.y-p.a.y)*p.k;var gr=cx.createRadialGradient(x,y,0,x,y,10);gr.addColorStop(0,'rgba('+ORO+',.9)');gr.addColorStop(1,'rgba('+ORO+',0)');cx.fillStyle=gr;cx.beginPath();cx.arc(x,y,10,0,7);cx.fill()}
+    for(i=0;i<nodos.length;i++){var a=nodos[i];cx.fillStyle=a.o?'rgba('+ORO+',.75)':'rgba('+CL+',.45)';cx.beginPath();cx.arc(a.x,a.y,a.o?2.6:1.7,0,7);cx.fill()}
+  }
+  function punto(tr,f){var d=f*tr.len;for(var q=1;q<tr.p.length;q++){var A=tr.p[q-1],B=tr.p[q],l=Math.abs(B[0]-A[0])+Math.abs(B[1]-A[1]);if(d<=l){var k=l?d/l:0;return[A[0]+(B[0]-A[0])*k,A[1]+(B[1]-A[1])*k]}d-=l}return tr.p[tr.p.length-1]}
+  function circuito(dt,t){
+    cx.lineWidth=1.2;cx.lineJoin='round';
+    for(var i=0;i<trazas.length;i++){var tr=trazas[i];cx.strokeStyle='rgba('+AZ+',.11)';cx.beginPath();cx.moveTo(tr.p[0][0],tr.p[0][1]);for(var q=1;q<tr.p.length;q++)cx.lineTo(tr.p[q][0],tr.p[q][1]);cx.stroke();
+      cx.fillStyle='rgba('+AZ+',.35)';var e=tr.p[0],z=tr.p[tr.p.length-1];cx.fillRect(e[0]-2.5,e[1]-2.5,5,5);cx.beginPath();cx.arc(z[0],z[1],3,0,7);cx.strokeStyle='rgba('+AZ+',.3)';cx.stroke();
+      var f=quieto?tr.fase:((t/1000*tr.v/tr.len)+tr.fase)%1;var c=tr.oro?ORO:CL;
+      for(var s=0;s<24;s++){var ff=f-s*.0035;if(ff<0)continue;var P=punto(tr,ff);cx.fillStyle='rgba('+c+','+(.8*(1-s/24))+')';cx.beginPath();cx.arc(P[0],P[1],s?1.5:2.6,0,7);cx.fill()}}
+  }
+  function codigo(dt,t){
+    cx.font='500 13px "JetBrains Mono",monospace';cx.textBaseline='top';
+    for(var i=0;i<cols.length;i++){var c=cols[i];if(!quieto)c.y+=c.v*dt/1000;var paso=46,alto=c.it.length*paso;if(c.y>H)c.y=-alto;
+      for(var j=0;j<c.it.length;j++){var y=c.y+j*paso;if(y<-20||y>H+20)continue;var fade=Math.min(1,Math.max(0,Math.min(y/120,(H-y)/120)));
+        cx.fillStyle=c.it[j].o?'rgba('+ORO+','+(.55*fade)+')':'rgba('+AZ+','+(.24*fade)+')';cx.fillText(c.it[j].t,c.x,y)}}
+  }
+  var ult=performance.now();
+  function cuadro(now){var dt=Math.min(50,now-ult);ult=now;cx.clearRect(0,0,W,H);
+    if(modo==='red')red(dt,now-t0);else if(modo==='circuito')circuito(dt,now-t0);else codigo(dt,now-t0);
+    var v=cx.createRadialGradient(W*.5,H*.35,0,W*.5,H*.35,Math.max(W,H)*.8);v.addColorStop(0,'rgba(15,27,49,0)');v.addColorStop(1,'rgba(15,27,49,.55)');cx.fillStyle=v;cx.fillRect(0,0,W,H);
+    if(!quieto)raf=requestAnimationFrame(cuadro)}
+  function iniciar(){cancelAnimationFrame(raf);ult=performance.now();raf=requestAnimationFrame(cuadro)}
+  addEventListener('resize',function(){tam();if(quieto)iniciar()});
+  document.addEventListener('visibilitychange',function(){if(document.hidden)cancelAnimationFrame(raf);else iniciar()});
+  var modos=['red','circuito','codigo'],im=0;
+  if(!quieto)setInterval(function(){if(document.hidden)return;cv.classList.add('apaga');setTimeout(function(){im=(im+1)%modos.length;modo=modos[im];iniciar();cv.classList.remove('apaga')},1200)},14000);
+  tam();iniciar();
+})();
+</script>
 </body>
 </html>
