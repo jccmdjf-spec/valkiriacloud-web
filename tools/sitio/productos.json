@@ -54,8 +54,8 @@
       "resumen": "Toda la operación del proveedor de internet en una sola plataforma: clientes, cobro, técnicos, inventario y red, para una o varias empresas.",
       "destacados": [
         "Clientes, contratos, facturación y cartera",
-        "Facturación electrónica DIAN y pagos en línea",
-        "Centro de contacto con WhatsApp",
+        "Facturación electrónica DIAN, cartera y corte por mora",
+        "CRM WhatsApp con IA que revisa antes de responder",
         "Técnicos, inventario y red"
       ],
       "titular": "Toda la operación de tu ISP en una sola plataforma",
@@ -73,6 +73,19 @@
           ]
         },
         {
+          "titulo": "IA en el CRM · revisa antes de responder",
+          "pedido": true,
+          "items": [
+            "Antes de responder revisa la cuenta, la factura y la señal de la ONU del cliente",
+            "Detecta fallas generales de su nodo",
+            "Copiloto: escribe el borrador y tu asesor lo revisa y lo envía",
+            "Propone el reinicio de la ONU y el asesor lo aprueba con un clic",
+            "Lo delicado (retiros, quejas, cambios de plan) lo pasa a tu equipo con un resumen",
+            "Si un asesor toma el chat, la IA se retira",
+            "Propone reglas nuevas que el administrador aprueba o rechaza"
+          ]
+        },
+        {
           "titulo": "Facturación y cartera",
           "items": [
             "Facturación por período y detalle descargable",
@@ -84,8 +97,9 @@
         },
         {
           "titulo": "Pagos en línea",
+          "proximo": true,
           "items": [
-            "Pasarelas de pago por empresa y por zona",
+            "Pasarela de pagos por empresa, ofrecida en las zonas que elijas",
             "Enlace de pago directo por correo y WhatsApp",
             "Portal del cliente para consultar y pagar"
           ]
@@ -118,11 +132,12 @@
         {
           "titulo": "Red",
           "items": [
+            "MikroTik por API: cortes, reconexiones y perfiles",
             "Equipos MikroTik con estado y salud en vivo",
             "Servicios de red, IP y capacidad",
             "Integridad y centro de red",
             "Automatizaciones de red",
-            "Integración con SmartOLT"
+            "OLT a través de SmartOLT: señal y estado de cada ONU"
           ]
         },
         {
@@ -132,6 +147,13 @@
             "Roles y permisos por usuario",
             "Registro de acciones sensibles",
             "Auditoría operativa"
+          ]
+        },
+        {
+          "titulo": "Nuestra infraestructura",
+          "items": [
+            "Servidores propios",
+            "IA de terceros y voz a texto propia, elegidas según la tarea"
           ]
         }
       ],
@@ -144,11 +166,7 @@
         "Valkiria Core",
         "WhatsApp",
         "Facturación electrónica DIAN",
-        "Correo SMTP",
-        "ComboPay",
-        "OnePay",
-        "MercadoPago",
-        "PayU"
+        "Correo SMTP"
       ],
       "capturas": [
         {
@@ -254,11 +272,15 @@
         ],
         [
           "¿Cómo funciona el cobro?",
-          "La plataforma factura por período, registra pagos y comprobantes, permite acuerdos con cuotas y corta por mora según reglas configurables. Con las pasarelas de pago en línea, el cliente paga desde un enlace y su servicio se reactiva solo."
+          "La plataforma factura por período, registra pagos y comprobantes, permite acuerdos con cuotas y corta por mora según reglas configurables. Cuando el pago queda registrado, el servicio se reconecta solo. El cobro en línea con pasarela de pagos está en construcción."
         ],
         [
           "¿Mis técnicos y clientes tienen acceso?",
-          "Sí. El técnico tiene su propio portal pensado para el celular, con sus instalaciones y mantenimientos, y el cliente tiene un portal para ver y pagar sus facturas."
+          "Sí. El técnico tiene su propio portal pensado para el celular, con sus instalaciones y mantenimientos, y el cliente tiene un portal para consultar sus facturas. El pago en línea desde el portal llega con la pasarela de pagos."
+        ],
+        [
+          "¿La IA responde sola a mis clientes?",
+          "Puede trabajar como copiloto, escribiendo el borrador que tu asesor revisa, o responder sola lo de todos los días si se activa el modo automático para tu empresa. Lo delicado siempre pasa a una persona, y si un asesor toma el chat, la IA se retira."
         ],
         [
           "¿Quién controla los permisos?",
@@ -359,37 +381,40 @@
     {
       "slug": "tv",
       "nombre": "Valkiria TV",
-      "etiqueta": "Televisión · app y TV box",
+      "etiqueta": "Televisión · plataforma con tu marca",
       "color": "#8A5705",
       "logo": "",
       "logo_oscuro": "",
       "estado": "Prueba disponible",
       "estado_ok": true,
       "acceso": "https://tv.valkiriacloud.com/panel",
-      "resumen": "Televisión en vivo con la marca de tu empresa: app en el navegador, app para TV box Android y panel de administración.",
+      "resumen": "La plataforma para entregar tus canales a tus clientes, con tu marca. No vendemos canales: la instalamos en tu servidor y tú la administras.",
       "destacados": [
-        "Canales en vivo, guía de programación y favoritos",
-        "En el celular, el computador o un TV box Android",
-        "Con el nombre, el logo y el color de tu empresa",
-        "Acceso por código de servicio con límite de pantallas"
+        "Instalada en tu servidor, con tu logo y tu nombre",
+        "TV box, Android, Smart TV, celular y navegador",
+        "Planes, canales premium y aliados por créditos",
+        "Acceso por código con límite de pantallas"
       ],
       "pagina": true,
-      "titular": "Toda tu televisión, en un solo panel",
-      "descripcion": "Tus clientes ven los canales en vivo desde el navegador o en el televisor con un TV box Android, con el nombre, el logo y el color de tu empresa. Tú administras canales, clientes y aliados desde el panel.",
-      "modulos_titulo": "Televisión con tu marca",
+      "titular": "Tú tienes el contenido. Nosotros lo entregamos.",
+      "descripcion": "Valkiria TV es la plataforma con la que tu empresa entrega sus canales a sus clientes: la instalamos en tu servidor, con tu logo y tu nombre, y tú la administras.",
+      "modulos_titulo": "Todo lo que necesitas para entregar tu televisión",
+      "aviso": ["No vendemos televisión ni canales:", "vendemos la plataforma. El contenido y sus derechos son de tu empresa; nosotros resolvemos cómo llega a tus clientes."],
       "modulos": [
         {
-          "titulo": "En el celular y el computador",
+          "titulo": "App con tu marca",
+          "pedido": true,
           "items": [
-            "Desde el navegador, sin instalar nada",
-            "Android, iPhone y computador"
+            "TV box, Android, Smart TV, celular y navegador",
+            "Tu cliente ve tu logo, no el nuestro",
+            "En el TV box arranca sola al encender y se maneja con el control remoto"
           ]
         },
         {
-          "titulo": "En el televisor",
+          "titulo": "Panel de administración",
           "items": [
-            "App para TV box Android que arranca sola al encender",
-            "Se maneja con el control remoto"
+            "Clientes, planes, canales, categorías y logos",
+            "Activas o suspendes en segundos"
           ]
         },
         {
@@ -401,35 +426,71 @@
           ]
         },
         {
-          "titulo": "Acceso",
+          "titulo": "Pantallas y acceso",
           "items": [
             "Código de servicio para cada cliente",
-            "Límite de pantallas por código",
-            "Activación con código en pantalla"
+            "Cuántos equipos ve cada cliente",
+            "Solo en tu red o también por internet"
           ]
         },
         {
-          "titulo": "Con tu marca",
+          "titulo": "Aliados y zonas",
           "items": [
-            "Nombre, logo y color de tu empresa",
-            "Los canales que tu empresa tenga contratados"
+            "Otras empresas o zonas venden con tu plataforma por créditos",
+            "Cada una ve solo lo suyo"
           ]
         },
         {
-          "titulo": "Panel de administración",
+          "titulo": "Canales premium",
           "items": [
-            "Canales, clientes y aliados en un solo lugar"
+            "Canales fuera de los planes",
+            "Los vendes como adicional a cada cliente"
+          ]
+        },
+        {
+          "titulo": "Se adapta a lo que tienes",
+          "items": [
+            "Tus canales por UDP, HTTP o M3U8, desde tu cabecera",
+            "Si ya tienes app propia, también se conecta"
           ]
         }
       ],
+      "integraciones": [
+        "UDP",
+        "HTTP",
+        "M3U8",
+        "TV box Android",
+        "Smart TV",
+        "Tu app propia"
+      ],
       "faq": [
         [
-          "¿Cómo lo pruebo?",
-          "Pídenos un código de prueba por WhatsApp. Lo abres desde el navegador del celular o del computador, sin instalar nada, o en un TV box Android. El código es temporal y tiene un límite de pantallas."
+          "¿Ustedes venden los canales?",
+          "No. No vendemos televisión ni canales: vendemos la plataforma. El contenido y sus derechos son de tu empresa; nosotros resolvemos cómo llega a tus clientes."
+        ],
+        [
+          "¿Dónde queda instalada la plataforma?",
+          "En tu servidor. La instalamos con tu logo y tu nombre, y tú la administras desde el panel: clientes, planes, canales, categorías y logos."
+        ],
+        [
+          "¿Cómo debo entregarles mis canales?",
+          "Por UDP, HTTP o M3U8, desde tu cabecera. Si ya tienes una app propia, también se conecta."
+        ],
+        [
+          "¿Mis clientes pueden ver fuera de mi red?",
+          "Tú decides: para cada cliente defines cuántos equipos puede usar y si ve solo dentro de tu red o también por internet."
+        ],
+        [
+          "¿Puedo vender con aliados o en otras zonas?",
+          "Sí. Otras empresas o zonas venden con tu plataforma por créditos, y cada una ve solo sus clientes."
         ],
         [
           "¿Mis clientes ven la marca Valkiria TV?",
-          "No. En tu instalación la app lleva el nombre, el logo y el color de tu empresa, y los canales son las señales que tu empresa tenga contratadas. La prueba muestra la marca Valkiria TV y canales de demostración."
+          "No. En tu instalación la app lleva el nombre, el logo y el color de tu empresa, y los canales son los de tu empresa. La prueba muestra la marca Valkiria TV y canales de demostración."
+        ],
+        [
+          "¿Cómo lo pruebo?",
+          "Pídenos un código de prueba por WhatsApp. Lo abres desde el navegador del celular o del computador, sin instalar nada, o en un TV box Android. El código es temporal y tiene un límite de pantallas."
         ],
         [
           "¿Puedo instalar la app en cualquier TV box?",
@@ -499,20 +560,64 @@
   ],
   "a_la_medida": [
     [
-      "Software a la medida",
-      "Aplicaciones web construidas sobre tu proceso real, no sobre una plantilla genérica."
+      "Apps móviles",
+      "Android y iPhone, con tu marca."
     ],
     [
-      "Plataformas multiempresa",
-      "Sistemas con empresas, zonas, roles y permisos, y portales para tus clientes y tu personal de campo."
+      "Páginas y tiendas web",
+      "Vende y muéstrate en internet."
+    ],
+    [
+      "Paneles de gestión",
+      "Ventas, gastos e indicadores."
+    ],
+    [
+      "Inventario y facturación",
+      "Control de tu negocio al día."
+    ],
+    [
+      "Reservas y agendas",
+      "Citas, turnos y recordatorios."
+    ],
+    [
+      "Asistentes con IA",
+      "Atención automática por WhatsApp."
+    ],
+    [
+      "Cámaras inteligentes",
+      "Vigilancia que avisa sola."
     ],
     [
       "Integraciones",
-      "Conectamos tu sistema con los servicios que ya usas para que nada se digite dos veces."
+      "Conectamos tus sistemas por API."
     ],
     [
-      "Infraestructura y operación",
-      "Alojamos, monitoreamos y actualizamos tus aplicaciones en servidores propios, con respaldo y soporte."
+      "Lo que imagines",
+      "Si tiene solución con software, lo hacemos."
+    ]
+  ],
+  "a_la_medida_pasos": [
+    "Nos cuentas tu idea",
+    "La diseñamos contigo",
+    "La construimos y la entregamos",
+    "Te acompañamos"
+  ],
+  "como_empezamos": [
+    [
+      "Nos cuentas qué necesitas",
+      "Por WhatsApp o videollamada: te mostramos nuestros productos o escuchamos tu idea."
+    ],
+    [
+      "Propuesta a tu medida",
+      "Según tu red, tus clientes y lo que necesitas, te enviamos la cotización."
+    ],
+    [
+      "Instalación y tu marca",
+      "Dejamos la plataforma funcionando con tu logo y tus colores."
+    ],
+    [
+      "Capacitación y soporte",
+      "Te enseñamos a usarla y te acompañamos con soporte directo y actualizaciones."
     ]
   ],
   "practicas": [

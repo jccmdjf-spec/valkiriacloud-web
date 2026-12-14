@@ -7,7 +7,7 @@ from pathlib import Path
 REPO = Path(sys.argv[1])
 JEFE = Path(sys.argv[2])
 DATA = json.loads((Path(__file__).parent / "productos.json").read_text(encoding="utf-8"))
-V = "20261213-001"
+V = "20261214-001"
 WA = "573334012896"
 
 def wa(texto):
@@ -106,7 +106,7 @@ def footer():
         <p style="margin-top:16px;max-width:34ch">{e(EMPRESA["lema_pie"])}</p>
       </div>
       <div><h3>Productos</h3><ul>{prods}</ul></div>
-      <div><h3>Empresa</h3><ul><li><a href="/#empresa">Datos de la empresa</a></li><li><a href="/#a-la-medida">Software a la medida</a></li><li><a href="/#contacto">Contacto</a></li><li><a href="/aplicaciones/">Ingresar a una plataforma</a></li></ul></div>
+      <div><h3>Empresa</h3><ul><li><a href="/#empresa">Datos de la empresa</a></li><li><a href="/#a-la-medida">Software a la medida</a></li><li><a href="/#como-empezamos">Cómo empezamos</a></li><li><a href="/#contacto">Contacto</a></li><li><a href="/aplicaciones/">Ingresar a una plataforma</a></li></ul></div>
       <div><h3>Legal</h3><ul><li><a href="/privacidad/">Política de privacidad</a></li><li><a href="/terminos/">Términos y condiciones</a></li><li><a href="/eliminacion-datos/">Eliminación de datos</a></li></ul></div>
     </div>
     <div class="footer-legal">
@@ -127,6 +127,9 @@ def estado_tag(p):
     est = p.get("estado", "")
     cls = "tag tag--ok" if p.get("estado_ok") else "tag tag--dev"
     return f'<span class="{cls}">{e(est)}</span>' if est else ""
+
+PEDIDO = '<span class="tag tag--pedido">★ Lo más pedido</span>'
+PROXIMO = '<span class="tag tag--proximo">Próximamente</span>'
 
 def shot(s, carpeta):
     if s.get("archivo"):
@@ -157,6 +160,8 @@ def home():
     logos = "".join(f'<a class="hero-logo" href="{enlace(p)}" style="--p-color:{p["color"]}">{logo_img(p, "hero-logo-img", alt=p["nombre"])}<span>{e(p["etiqueta"])}</span>{estado_tag(p) if not p.get("estado_ok") else ""}</a>' for p in PRODUCTOS)
     shots = "".join(shot(s, s["producto"]) for s in reales(DATA["capturas_home"]))
     medida = "".join(f'<div class="item"><span class="num">{i+1:02d}</span><h3>{e(t)}</h3><p>{e(d)}</p></div>' for i, (t, d) in enumerate(DATA["a_la_medida"]))
+    pasos_medida = "".join(f'<li><span class="num">{i+1}</span>{e(t)}</li>' for i, t in enumerate(DATA["a_la_medida_pasos"]))
+    como = "".join(f'<div class="item"><span class="num">{i+1:02d}</span><h3>{e(t)}</h3><p>{e(d)}</p></div>' for i, (t, d) in enumerate(DATA["como_empezamos"]))
     practicas = "".join(f'<div class="item"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in DATA["practicas"])
     datos = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in EMPRESA["datos"])
     sec_plataforma = f'''<section class="section" id="plataforma" aria-labelledby="t-plataforma">
@@ -194,14 +199,24 @@ def home():
 {sec_plataforma}
 <section class="section section--band" id="a-la-medida" aria-labelledby="t-medida">
   <div class="wrap">
-    <div class="section-head"><span class="eyebrow">Software a la medida</span><h2 id="t-medida">También construimos el sistema de tu operación</h2><p>Las mismas prácticas con las que hacemos nuestros productos las aplicamos en cada proyecto de un cliente.</p></div>
-    <div class="grid-4">{medida}</div>
+    <div class="section-head"><span class="eyebrow">Software a la medida</span><h2 id="t-medida">¿No tienes un ISP? Cuéntanos tu idea</h2><p>Somos una casa de software colombiana. Creamos aplicaciones, plataformas y sistemas para empresas, negocios y personas de cualquier sector, con la misma tecnología e inteligencia artificial de nuestros productos.</p></div>
+    <div class="grid-3">{medida}</div>
+    <ol class="pasos" aria-label="Cómo trabajamos un proyecto a la medida">{pasos_medida}</ol>
+    <div class="hero-acc"><a class="btn btn--secondary" href="{wa("Hola Valkiria Technology, tengo una idea de software")}" target="_blank" rel="noopener">{ICON_WA}Cuéntanos tu idea</a></div>
     <h3 style="margin-top:56px;font-size:1.25rem">Cómo construimos</h3>
     <div class="grid-4" style="margin-top:20px">{practicas}</div>
   </div>
 </section>
 
-<section class="section" id="empresa" aria-labelledby="t-empresa">
+<section class="section" id="como-empezamos" aria-labelledby="t-como">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">Cómo empezamos</span><h2 id="t-como">De la demostración a tu plataforma funcionando</h2></div>
+    <div class="grid-4">{como}</div>
+    <div class="hero-acc"><a class="btn btn--primary" href="{wa("Hola Valkiria Technology, quiero agendar una demostración")}" target="_blank" rel="noopener">{ICON_WA}Agenda tu demostración</a></div>
+  </div>
+</section>
+
+<section class="section section--band" id="empresa" aria-labelledby="t-empresa">
   <div class="wrap split">
     <div>
       <span class="eyebrow">Empresa</span>
@@ -213,7 +228,7 @@ def home():
   </div>
 </section>
 
-<section class="section section--band" id="contacto" aria-labelledby="t-contacto">
+<section class="section" id="contacto" aria-labelledby="t-contacto">
   <div class="wrap split">
     <div>
       <span class="eyebrow">Contacto</span>
@@ -234,7 +249,7 @@ def home():
 
 # ------------------------------------------------------- PRODUCTO ----
 def producto(p):
-    mods = "".join(f'<div class="modulo"><h3>{e(m["titulo"])}</h3><ul>{"".join(f"<li>{e(x)}</li>" for x in m["items"])}</ul></div>' for m in p["modulos"])
+    mods = "".join(f'<div class="modulo">{PEDIDO if m.get("pedido") else ""}{PROXIMO if m.get("proximo") else ""}<h3>{e(m["titulo"])}</h3><ul>{"".join(f"<li>{e(x)}</li>" for x in m["items"])}</ul></div>' for m in p["modulos"])
     shots = "".join(shot(s, p["slug"]) for s in p.get("capturas", []))
     faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in p.get("faq", []))
     integ = "".join(f"<li>{e(x)}</li>" for x in p.get("integraciones", []))
@@ -253,6 +268,8 @@ def producto(p):
     bloque_mov = f'<h3 style="margin-top:48px;font-size:1.25rem">En el celular</h3><div class="shots shots--movil" style="margin-top:20px">{movs}</div>' if movs else ""
     h = head(f'{p["nombre"]} · Valkiria Technology', p["resumen"], f'/{p["slug"]}/')
     sec_shots = f'''<section class="section section--band" aria-labelledby="t-shots"><div class="wrap"><div class="section-head"><span class="eyebrow">Capturas reales</span><h2 id="t-shots">{e(p["nombre"])} en funcionamiento</h2></div><div class="shots">{resto}</div>{bloque_mov}</div></section>''' if (resto or movs) else ""
+    av = p.get("aviso")
+    sec_aviso = f'<p class="aviso aviso--grande"><strong>{e(av[0])}</strong> {e(av[1])}</p>' if av else ""
     sec_integ = f'<div style="margin-top:40px"><h3 style="font-size:1.125rem;margin-bottom:14px">Integraciones</h3><ul class="chips">{integ}</ul></div>' if integ else ""
     sec_faq = f'<section class="section" aria-labelledby="t-faq"><div class="wrap"><div class="section-head"><h2 id="t-faq">Preguntas frecuentes</h2></div><div class="faq">{faq}</div></div></section>' if faq else ""
     return h + "<body>\n" + header("productos") + f'''<main id="contenido" style="--p-color:{p["color"]}">
@@ -273,7 +290,7 @@ def producto(p):
   <div class="wrap">
     <div class="section-head"><span class="eyebrow">Qué puedes hacer</span><h2 id="t-mod">{e(p["modulos_titulo"])}</h2></div>
     <div class="modulos">{mods}</div>
-    {sec_integ}
+    {sec_aviso}{sec_integ}
   </div>
 </section>
 {sec_shots}

@@ -228,8 +228,8 @@ h2 { font-size: var(--fs-h2); }
 .item .num { font: 600 var(--fs-meta)/1 var(--font-mono); color: var(--accent-ink); }
 .item h3 { font-size: 1.125rem; margin-top: 10px; }
 .item p { color: var(--ink-2); margin-top: 8px; font-size: .9375rem; }
-@media (max-width: 980px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid-3 { grid-template-columns: 1fr; } }
-@media (max-width: 560px) { .grid-4 { grid-template-columns: 1fr; } }
+@media (max-width: 980px) { .grid-4, .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .grid-4, .grid-3 { grid-template-columns: 1fr; } }
 .cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: clamp(28px, 4vw, 44px); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow); }
 .cta h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); max-width: 24ch; }
 .cta p { color: var(--ink-2); margin-top: 8px; max-width: 52ch; }
@@ -244,8 +244,8 @@ h2 { font-size: var(--fs-h2); }
 .prod-hero-logo { height: 56px; width: auto; max-width: 280px; object-fit: contain; object-position: left center; }
 .prod-hero h1 { font-size: clamp(2rem, 1.5rem + 2.2vw, 3.1rem); margin-top: 22px; }
 @media (max-width: 900px) { .prod-hero .wrap { grid-template-columns: 1fr; } }
-.modulos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }
-.modulo { background: var(--surface); padding: 24px 22px; min-width: 0; }
+.modulos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }
+.modulo { background: var(--surface); padding: 24px 22px; min-width: 0; outline: 1px solid var(--line); }
 .modulo h3 { font-size: 1.0625rem; }
 .modulo ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 7px; }
 .modulo li { position: relative; padding-left: 14px; color: var(--ink-2); font-size: .9375rem; line-height: 1.45; }
@@ -368,3 +368,13 @@ h2 { font-size: var(--fs-h2); }
 /* Capturas de celular: tamaño de teléfono, no a todo el ancho */
 .shots--movil { grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 300px)); justify-content: start; }
 .shot--movil img { border-radius: 14px; }
+
+/* Portafolio 2026: pasos, «Lo más pedido» y aviso destacado */
+.pasos { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; counter-reset: none; }
+.pasos li { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); font-weight: 600; font-size: .9375rem; }
+.pasos .num { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line-2); font: 600 var(--fs-meta)/1 var(--font-mono); color: var(--accent-ink); }
+@media (max-width: 980px) { .pasos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .pasos { grid-template-columns: 1fr; } }
+.tag--pedido { color: var(--accent-ink); border-color: transparent; background: var(--warn-bg); margin-bottom: 10px; }
+.aviso--grande { margin-top: 28px; padding: 18px 20px; font-size: 1.0625rem; max-width: 880px; }
+.tag--proximo { margin-bottom: 10px; }
